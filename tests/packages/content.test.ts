@@ -7,7 +7,7 @@ const text = (p: (typeof all)[number]) => JSON.stringify(p)
 
 describe('package page content', () => {
   it('has exactly course, vsl and demo', () => {
-    expect(Object.keys(PACKAGE_PAGES).sort()).toEqual(['course', 'demo', 'vsl'])
+    expect(Object.keys(PACKAGE_PAGES).sort()).toEqual(['course', 'demo', 'vsl', 'youtube'])
     expect(getPackagePage('nope')).toBeUndefined()
   })
   it('defaults are valid configs matching the spec', () => {
@@ -15,6 +15,7 @@ describe('package page content', () => {
     expect(PACKAGE_PAGES.course.defaults).toMatchObject({ videos: 5, length: 'short', level: 'clean' })
     expect(PACKAGE_PAGES.vsl.defaults).toMatchObject({ videos: 1, length: 'short', level: 'motion' })
     expect(PACKAGE_PAGES.demo.defaults).toMatchObject({ videos: 2, length: 'short', level: 'text' })
+    expect(PACKAGE_PAGES.youtube.defaults).toMatchObject({ videos: 4, length: 'short', level: 'clean' })
   })
   it('never mentions Vega', () => {
     for (const p of all) expect(text(p)).not.toMatch(/vega/i)

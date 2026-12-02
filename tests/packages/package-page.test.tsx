@@ -35,7 +35,7 @@ describe('package pages', () => {
   it('unknown slug calls notFound; static params cover the three slugs', () => {
     expect(() => PackageRoute({ params: { slug: 'nope' } })).toThrow('NEXT_NOT_FOUND')
     expect(notFound).toHaveBeenCalled()
-    expect(generateStaticParams().map((p) => p.slug).sort()).toEqual(['course', 'demo', 'vsl'])
+    expect(generateStaticParams().map((p) => p.slug).sort()).toEqual(['course', 'demo', 'vsl', 'youtube'])
     expect(dynamicParams).toBe(false)
   })
 })
