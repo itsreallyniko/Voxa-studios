@@ -109,10 +109,10 @@ builder), so no alternatives were weighed there.
   - `hook`: the above-the-fold block (problem + good news) in 2–3 short paragraphs.
   - `promise`: "In this article: …" two or three bullets of what the reader will learn.
   - `sections[]`: `{ id, heading, body: Block[] }` where `Block` is paragraph | bullet list | pull quote |
-    stat (number + label + source) | callout | inline offer mention. Headings must tell the story on their
-    own (readers skim headlines).
-  - `offerMentions`: subtle inline links ("we film it in a few sessions", "already recorded? we can edit it")
-    that scroll to the builder; each removes one objection.
+    stat (number + label + source) | callout. Headings must tell the story on their own (readers skim
+    headlines). Value sections contain **no Voxa mentions or offer links**.
+  - `voxaSection`: the single Voxa section at the end (heading + body + a "see what yours would cost" link
+    that scrolls to the builder). This is the only place Voxa is pitched.
   - `sources[]`: numbered citations rendered as footnotes; every stat block references one.
   - `cta`: heading + short lead-in above the builder.
   - `faqs` (optional, reuse `FAQ`).
@@ -126,13 +126,19 @@ builder), so no alternatives were weighed there.
   `article: <slug>`), without changing package-page behaviour. The builder needs a `PackagePage` today; the
   builder decides whether to pass the existing package page content for `packageType` (simplest) or narrow
   the prop.
-- **Course article content:** written in the build, following the agreed outline: hook (income capped by your
-  calendar; good news: what you already teach can sell while you don't) → what you'll learn → why courses
-  work as a revenue stream (cited market/creator data) → who in Tampa is doing it (archetypes, anonymous) →
-  why most courses stall (filming at home, never finishing) → the path from outline to launch → how a studio
-  session works (teleprompter, slides captured, producer runs everything; editing levels) → already recorded?
-  → builder → vision call. Niko reviews the draft copy before launch. Anonymous story only (Vanessa named
-  only if Niko approves later).
+- **Content principle (Niko, 2026-12-02):** the article must give real, useful value on the topic, the kind
+  of piece a coach would bookmark even if they never hire Voxa. **No hard selling; Voxa appears in only one
+  section, at the end.** The mockup layout (https://claude.ai/artifact/EYNqru3sFXxRaxzbpAfc4G) is approved;
+  its mid-article offer links are dropped.
+- **Course article content:** written in the build. Value sections (substantive, practical, cited): hook
+  (income capped by your calendar; good news: what you already teach can sell while you don't) → what you'll
+  learn → why courses work as a revenue stream (cited market/creator data) → course formats that suit
+  coaches (signature, mini course into coaching, client onboarding) → choosing a topic and validating demand
+  with the audience you already have → outlining for outcomes (lesson structure, length) → why courses stall
+  before launch (filming, finishing) and how to avoid it (batching, a filming plan, gear vs. studio) →
+  pricing and launch basics. Then the one Voxa section (how a studio session works, editing levels, already
+  recorded? we edit it) → builder → vision call. Niko reviews the draft copy before launch. Anonymous
+  examples only (Vanessa named only if Niko approves later).
 - **Sources:** research current, citable sources (market size, creator income surveys, completion/learning
   data). No figure without a link. Prefer primary sources (survey publishers, reports) over listicles.
 
@@ -146,7 +152,7 @@ New data-layer events (own names; never `generate_lead`/`tour_booked`), in `lib/
 | `article_scroll` | first pass of 25/50/75/100% of the article body | `article`, `percent` |
 | `article_deep_read` | 75% (fires once, alongside `article_scroll` 75) | `article`, `package_type` |
 | `article_section_view` | each section heading first enters the viewport | `article`, `section_id`, `section_index` |
-| `article_offer_click` | inline offer mention clicked | `article`, `mention_id` |
+| `article_cta_click` | the Voxa section's link to the builder clicked | `article` |
 
 Builder and call events reuse the existing `package_*` events, with the article origin added as a param
 (`source: 'article'`, `article: <slug>`). "Article body" for scroll % means the article content element
