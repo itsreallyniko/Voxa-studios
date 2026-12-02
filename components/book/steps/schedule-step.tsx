@@ -243,7 +243,7 @@ export function ScheduleStep() {
               Don&apos;t see a time that works?{' '}
               <button
                 type="button"
-                onClick={tour.open}
+                onClick={() => tour.open()}
                 className="text-heritage-gold underline underline-offset-4 hover:text-white transition-colors"
               >
                 Book a free studio tour
