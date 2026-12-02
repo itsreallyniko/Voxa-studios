@@ -1,5 +1,5 @@
 import type { PackagePage } from './types'
-import { AFTER_CALL_ANSWER, EDITING_ONLY_NOTE, levelPreviewsEmpty } from './shared'
+import { AFTER_CALL_ANSWER, EDITING_ONLY_NOTE, levelPreviews } from './shared'
 
 export const demoPackage: PackagePage = {
   slug: 'demo',
@@ -36,7 +36,7 @@ export const demoPackage: PackagePage = {
   ],
   videoNoun: { one: 'video', many: 'videos' },
   defaults: { type: 'demo', videos: 2, length: 'short', level: 'text', record: true, recordMinutes: null, clips: 0 },
-  levelPreviews: { ...levelPreviewsEmpty },
+  levelPreviews: { ...levelPreviews },
   editingOnlyNote: EDITING_ONLY_NOTE,
   reviewTag: 'youtube',
   faqs: [

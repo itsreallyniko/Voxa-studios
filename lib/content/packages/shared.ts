@@ -9,4 +9,9 @@ export const AFTER_CALL_ANSWER =
 export const EDITING_ONLY_NOTE =
   'If you recorded the footage yourself, we can edit it without a studio session. Recordings made at home with weak audio or lighting can be improved, though not fully rescued.'
 
-export const levelPreviewsEmpty = { clean: null, text: null, motion: null } as const
+/** Muted looping previews for the edit-level cards (same desk take, edited three ways). */
+export const levelPreviews = {
+  clean: '/videos/edit-levels/clean.mp4',
+  text: '/videos/edit-levels/text.mp4',
+  motion: '/videos/edit-levels/motion.mp4',
+} as const
