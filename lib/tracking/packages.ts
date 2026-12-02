@@ -1,5 +1,5 @@
 import { pushDataLayer } from '@/lib/data-layer'
-import type { PackageType } from '@/lib/packages/pricing'
+import type { EditLevel, PackageType } from '@/lib/packages/pricing'
 
 // Deliberately not generate_lead or tour_booked: those events feed the
 // studio's Google Ads conversions, and package-page events would skew its
@@ -38,4 +38,8 @@ export function trackPackageCallBooked(pageType: PackageType) {
 
 export function trackPackageDeepRead(pageType: PackageType) {
   pushDataLayer({ event: 'package_deep_read', page_type: pageType })
+}
+
+export function trackPackageEditPreviewPlay(pageType: PackageType, level: EditLevel) {
+  pushDataLayer({ event: 'package_edit_preview_play', page_type: pageType, edit_level: level })
 }

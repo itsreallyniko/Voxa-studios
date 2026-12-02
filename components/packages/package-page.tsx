@@ -5,21 +5,15 @@ import { FAQ } from '@/components/marketing/faq'
 import { ReviewQuotes } from '@/components/marketing/review-quotes'
 import { Button } from '@/components/ui/button'
 import type { PackagePage } from '@/lib/content/packages'
-import {
-  LEVEL_LABEL,
-  type EditLevel,
-  type PackageConfig,
-  type PackageQuote,
-} from '@/lib/packages/pricing'
+import type { PackageConfig, PackageQuote } from '@/lib/packages/pricing'
 import { Advertorial } from './advertorial'
-import { ONE_LINER, STANDARD_NOTE } from './edit-level-cards'
+import { STANDARD_NOTE } from './edit-level-cards'
+import { EditLevelViewer } from './edit-level-viewer'
 import { PackageBuilder } from './package-builder'
 import { PackageCheckout } from './package-checkout'
 import { scrollToBuild } from './step-heading'
 
 type Pending = { config: PackageConfig; quote: PackageQuote }
-
-const LEVELS: EditLevel[] = ['clean', 'text', 'motion']
 
 function BuildSection({ page }: { page: PackagePage }) {
   const [pending, setPending] = useState<Pending | null>(null)
@@ -58,15 +52,8 @@ export function PackagePageView({ page }: { page: PackagePage }) {
         <section className="py-16 border-t border-white/5">
           <div className="max-w-3xl mx-auto px-6 md:px-margin-edge">
             <h2 className="text-headline-md text-white mb-4">Three ways to edit</h2>
-            <p className="text-body-md text-ivory/70 mb-8">{page.editingOnlyNote}</p>
-            <ul className="grid gap-4 sm:grid-cols-3">
-              {LEVELS.map((level) => (
-                <li key={level} className="border border-white/10 bg-surface-container-low p-4">
-                  <h3 className="text-label-caps text-heritage-gold mb-2">{LEVEL_LABEL[level]}</h3>
-                  <p className="text-sm text-ivory/70">{ONE_LINER[level]}</p>
-                </li>
-              ))}
-            </ul>
+            <p className="text-body-md text-ivory/70 mb-6">{page.editingOnlyNote}</p>
+            <EditLevelViewer pageType={page.slug} />
             <p className="mt-4 text-sm text-ivory/60">{STANDARD_NOTE}</p>
           </div>
         </section>

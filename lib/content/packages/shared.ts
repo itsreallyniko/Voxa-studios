@@ -15,3 +15,10 @@ export const levelPreviews = {
   text: '/videos/edit-levels/text.mp4',
   motion: '/videos/edit-levels/motion.mp4',
 } as const
+
+/** Full versions with sound for the "Three ways to edit" player (720p, plays on demand). */
+export const levelVideos = {
+  clean: { src: '/videos/edit-levels/full/clean.mp4', poster: '/videos/edit-levels/full/clean.jpg' },
+  text: { src: '/videos/edit-levels/full/text.mp4', poster: '/videos/edit-levels/full/text.jpg' },
+  motion: { src: '/videos/edit-levels/full/motion.mp4', poster: '/videos/edit-levels/full/motion.jpg' },
+} as const

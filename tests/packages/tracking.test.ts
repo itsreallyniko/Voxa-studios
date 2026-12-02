@@ -44,3 +44,13 @@ describe('package tracking', () => {
     expect(dl.some((e) => e.event === 'tour_booked')).toBe(false)
   })
 })
+
+describe('edit preview tracking', () => {
+  it('pushes package_edit_preview_play with page type and level', async () => {
+    ;(window as unknown as { dataLayer: unknown[] }).dataLayer = []
+    const { trackPackageEditPreviewPlay } = await import('@/lib/tracking/packages')
+    trackPackageEditPreviewPlay('vsl', 'motion')
+    const dl = (window as unknown as { dataLayer: Entry[] }).dataLayer
+    expect(dl).toEqual([{ event: 'package_edit_preview_play', page_type: 'vsl', edit_level: 'motion' }])
+  })
+})
