@@ -111,7 +111,7 @@ describe('service pages', () => {
       </TourModalProvider>,
     )
     expect(screen.getByText('Need it edited too?')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Build your package' })).toHaveAttribute('href', href)
+    expect(screen.getByRole('link', { name: 'Get a price estimate' })).toHaveAttribute('href', href)
   })
 
   it('podcast page has no package link', () => {

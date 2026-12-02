@@ -8,14 +8,8 @@ export const demoPackage: PackagePage = {
     'Plan your product demo package: a presenter on a Tampa studio set with screen recording, edited with on-screen text so your product is easy to follow.',
   eyebrow: 'Product demo package',
   headline: 'Show your product the way you would in person',
-  story: {
-    anonymous: [
-      'A product founder could explain the product well in a meeting, but the demos on the website were screen recordings with no face and no pace.',
-      'He came to the studio and walked through the product on camera with screen recording running.',
-      'The demos were edited with on-screen text pointing at what mattered, so a visitor could follow the product without a call.',
-    ],
-    useNamed: false,
-  },
+  intro:
+    'Walk through your product on camera with screen recording running, then get demos edited with on-screen text that points at what matters. Pick your demos and editing below for an instant price estimate.',
   whatYouGet: [
     {
       heading: 'A presenter and the product, together',

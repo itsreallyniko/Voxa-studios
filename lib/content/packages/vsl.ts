@@ -8,14 +8,8 @@ export const vslPackage: PackagePage = {
     'Plan your video sales letter package: bring your script, read it from a teleprompter in a Tampa studio with two cameras, and get an edit with motion design that holds attention.',
   eyebrow: 'VSL package',
   headline: 'A sales video that makes the offer clear',
-  story: {
-    anonymous: [
-      'A founder had a good offer and a long page that explained it. What was missing was the video that said it plainly, in his own voice, on a set that looked as serious as the business.',
-      'He recorded his VSL in a studio session, reading the script he had written from the teleprompter, with two cameras and a producer helping keep the delivery natural.',
-      'The finished video came back edited with motion design and a clean color grade, ready for his sales page.',
-    ],
-    useNamed: false,
-  },
+  intro:
+    'Recorded in our Tampa studio from your script on the teleprompter, then edited with motion design for your sales page. Pick your length and editing below for an instant price estimate.',
   whatYouGet: [
     {
       heading: 'Your script, delivered well',

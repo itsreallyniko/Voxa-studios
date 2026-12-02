@@ -37,8 +37,8 @@ beforeEach(() => {
 describe('PackageBuilder', () => {
   it('shows the course default range', () => {
     setup()
-    expect(screen.getAllByText('$2,500–$2,750').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Your custom package').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('$700–$750').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Your estimate').length).toBeGreaterThan(0)
   })
 
   it('updates the range when the level changes', () => {

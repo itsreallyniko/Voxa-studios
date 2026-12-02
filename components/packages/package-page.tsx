@@ -4,13 +4,13 @@ import { useState } from 'react'
 import { FAQ } from '@/components/marketing/faq'
 import { ReviewQuotes } from '@/components/marketing/review-quotes'
 import { Button } from '@/components/ui/button'
-import type { PackagePage } from '@/lib/content/packages'
+import { ESTIMATE_INTRO, type PackagePage } from '@/lib/content/packages'
 import type { PackageConfig, PackageQuote } from '@/lib/packages/pricing'
-import { Advertorial } from './advertorial'
 import { STANDARD_NOTE } from './edit-level-cards'
 import { EditLevelViewer } from './edit-level-viewer'
 import { PackageBuilder } from './package-builder'
 import { PackageCheckout } from './package-checkout'
+import { PackageHero } from './package-hero'
 import { scrollToBuild } from './step-heading'
 
 type Pending = { config: PackageConfig; quote: PackageQuote }
@@ -33,7 +33,7 @@ export function PackagePageView({ page }: { page: PackagePage }) {
   return (
     <>
       <main className="bg-obsidian">
-        <Advertorial page={page} />
+        <PackageHero page={page} />
 
         <section className="py-16 md:py-section-gap">
           <div className="max-w-3xl mx-auto px-6 md:px-margin-edge">
@@ -60,7 +60,8 @@ export function PackagePageView({ page }: { page: PackagePage }) {
 
         <section id="build" className="py-16 md:py-section-gap border-t border-white/5 scroll-mt-24">
           <div className="max-w-container-max mx-auto px-6 md:px-margin-edge">
-            <h2 className="text-headline-md text-white mb-8">Build your package</h2>
+            <h2 className="text-headline-md text-white mb-3">Get an instant estimate</h2>
+            <p className="text-body-md text-ivory/70 mb-8 max-w-2xl">{ESTIMATE_INTRO}</p>
             <BuildSection page={page} />
           </div>
         </section>
@@ -72,7 +73,7 @@ export function PackagePageView({ page }: { page: PackagePage }) {
           <div className="max-w-container-max mx-auto px-6 md:px-margin-edge">
             <h2 className="text-headline-md text-white mb-8">Ready to see your number?</h2>
             <Button variant="primary" size="lg" onClick={scrollToBuild}>
-              Build your package
+              Get your estimate
             </Button>
           </div>
         </section>

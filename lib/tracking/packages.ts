@@ -36,10 +36,6 @@ export function trackPackageCallBooked(pageType: PackageType) {
   pushDataLayer({ event: 'package_call_booked', page_type: pageType })
 }
 
-export function trackPackageDeepRead(pageType: PackageType) {
-  pushDataLayer({ event: 'package_deep_read', page_type: pageType })
-}
-
 export function trackPackageEditPreviewPlay(pageType: PackageType, level: EditLevel) {
   pushDataLayer({ event: 'package_edit_preview_play', page_type: pageType, edit_level: level })
 }

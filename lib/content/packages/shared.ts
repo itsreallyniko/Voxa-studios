@@ -1,4 +1,7 @@
-export const SCOPE_NOTE = 'Final scope confirmed on a quick call.'
+export const SCOPE_NOTE = 'This is an estimate, not a commitment. We confirm your final quote on a free vision call.'
+
+export const ESTIMATE_INTRO =
+  'Pick what you need and watch the price update as you go. Change anything you like; it is all adjustable on the call.'
 
 export const SEND_FILES_NOTE =
   'Already recorded your footage? Send it as a shared Google Drive or Dropbox link after your vision call, and we will edit from there.'

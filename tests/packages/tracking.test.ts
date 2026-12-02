@@ -5,7 +5,6 @@ import {
   trackPackageTourBooked,
   trackPackageContactSubmit,
   trackPackageCallBooked,
-  trackPackageDeepRead,
 } from '@/lib/tracking/packages'
 
 type Entry = Record<string, unknown>
@@ -21,11 +20,10 @@ describe('package tracking', () => {
     trackPackageTourBooked('course', 'uid-1')
     trackPackageContactSubmit('course', 3000)
     trackPackageCallBooked('course')
-    trackPackageDeepRead('course')
     return (window as unknown as { dataLayer: Entry[] }).dataLayer
   }
 
-  it('pushes the six events in order with page_type', () => {
+  it('pushes the five events in order with page_type', () => {
     const dl = fireAll()
     expect(dl.map((e) => e.event)).toEqual([
       'package_builder_start',
@@ -33,7 +31,6 @@ describe('package tracking', () => {
       'package_tour_booked',
       'package_contact_submit',
       'package_call_booked',
-      'package_deep_read',
     ])
     dl.forEach((e) => expect(e.page_type).toBe('course'))
   })

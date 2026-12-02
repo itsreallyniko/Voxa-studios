@@ -12,15 +12,12 @@ describe('package page content', () => {
   })
   it('defaults are valid configs matching the spec', () => {
     for (const p of all) expect(parsePackageConfig(p.defaults)).toEqual(p.defaults)
-    expect(PACKAGE_PAGES.course.defaults).toMatchObject({ videos: 10, length: 'medium', level: 'clean' })
+    expect(PACKAGE_PAGES.course.defaults).toMatchObject({ videos: 5, length: 'short', level: 'clean' })
     expect(PACKAGE_PAGES.vsl.defaults).toMatchObject({ videos: 1, length: 'short', level: 'motion' })
     expect(PACKAGE_PAGES.demo.defaults).toMatchObject({ videos: 2, length: 'short', level: 'text' })
   })
   it('never mentions Vega', () => {
     for (const p of all) expect(text(p)).not.toMatch(/vega/i)
-  })
-  it('stories launch anonymous', () => {
-    for (const p of all) expect(p.story.useNamed).toBe(false)
   })
   it('FAQ covers revisions and what happens after the call', () => {
     for (const p of all) {

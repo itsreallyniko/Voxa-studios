@@ -8,14 +8,8 @@ export const coursePackage: PackagePage = {
     'Plan your course package: lessons recorded in a Tampa studio with a teleprompter, two cameras and screen recording, then edited and delivered with your slides.',
   eyebrow: 'Course package',
   headline: 'Record your whole course in a few studio sessions',
-  story: {
-    anonymous: [
-      'A Tampa coach had a course outline, a folder of slides and no good way to teach from them on camera. Recording at home meant echo, uneven light and a lot of starting over.',
-      'She came into the studio with her slides loaded, read from the teleprompter and recorded her lessons across a few sessions. A producer handled the cameras and sound, so she only had to teach.',
-      'The lessons came back edited, color graded and paired with her slides, ready to upload to her course platform.',
-    ],
-    useNamed: false,
-  },
+  intro:
+    'Lessons recorded in our Tampa studio with a teleprompter, two cameras and screen recording, then edited and paired with your slides. Pick your lessons and editing below for an instant price estimate.',
   whatYouGet: [
     {
       heading: 'A studio that is ready when you are',
@@ -35,7 +29,7 @@ export const coursePackage: PackagePage = {
     },
   ],
   videoNoun: { one: 'lesson', many: 'lessons' },
-  defaults: { type: 'course', videos: 10, length: 'medium', level: 'clean', record: true, recordMinutes: null, clips: 0 },
+  defaults: { type: 'course', videos: 5, length: 'short', level: 'clean', record: true, recordMinutes: null, clips: 0 },
   levelPreviews: { ...levelPreviews },
   editingOnlyNote: EDITING_ONLY_NOTE,
   reviewTag: 'course',
