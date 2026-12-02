@@ -1,12 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Reveal } from '@/components/ui/reveal'
 import { jsonLd } from '@/lib/seo/site'
 
 type FAQItem = {
   question: string
   answer: string
+  link?: { href: string; label: string }
 }
 
 const FAQS: FAQItem[] = [
@@ -18,7 +19,8 @@ const FAQS: FAQItem[] = [
   {
     question: 'Do you edit my video?',
     answer:
-      'Podcast set sessions are delivered as a 48-hour edited switched program, color-graded and audio-cleaned. Authority Desk and Authority Creator sets are delivered as broadcast-quality multi-cam files — each camera angle as its own file, color-corrected and audio-synced, ready for your editor.',
+      'Podcast set sessions are delivered as a 48-hour edited switched program, color-graded and audio-cleaned. Authority Desk and Authority Creator sets are delivered as broadcast-quality multi-cam files — each camera angle as its own file, color-corrected and audio-synced, ready for your editor. Want a finished course, VSL, demo or YouTube video instead? We can edit it for you.',
+    link: { href: '/#done-for-you', label: 'See done-for-you packages' },
   },
   {
     question: 'How long is a session and how much does it cost?',
@@ -29,6 +31,12 @@ const FAQS: FAQItem[] = [
     question: 'Can I tour the studio before booking?',
     answer:
       'Yes — free 15-minute tours are available by appointment. Use the "Tour the studio first" link under any booking card to grab a slot.',
+  },
+  {
+    question: 'Can you come to us instead?',
+    answer:
+      'Yes. Our On-Site team brings cameras, lighting and audio to your office, venue or event anywhere in Tampa Bay.',
+    link: { href: '/onsite', label: 'See On-Site production' },
   },
   {
     question: 'Where are you located and is there parking?',
@@ -63,7 +71,7 @@ function ChevronIcon({ open }: { open: boolean }) {
   )
 }
 
-export function FAQ({ items = FAQS }: { items?: FAQItem[] }) {
+export function FAQ({ items = FAQS, aside }: { items?: FAQItem[]; aside?: ReactNode }) {
   const [openIdx, setOpenIdx] = useState<number | null>(null)
 
   return (
@@ -119,6 +127,18 @@ export function FAQ({ items = FAQS }: { items?: FAQItem[] }) {
                     <div className="overflow-hidden">
                       <p className="text-body-md text-ivory/70 leading-relaxed px-6 pb-6 md:px-8 md:pb-8 md:pr-16">
                         {f.answer}
+                        {f.link && (
+                          <>
+                            {' '}
+                            <a
+                              href={f.link.href}
+                              tabIndex={isOpen ? 0 : -1}
+                              className="text-heritage-gold underline decoration-heritage-gold/40 underline-offset-4 hover:decoration-heritage-gold"
+                            >
+                              {f.link.label} &rarr;
+                            </a>
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
@@ -126,6 +146,7 @@ export function FAQ({ items = FAQS }: { items?: FAQItem[] }) {
               )
             })}
           </div>
+          {aside}
         </Reveal>
       </div>
 

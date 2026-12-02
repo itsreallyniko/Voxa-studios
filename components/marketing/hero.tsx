@@ -5,12 +5,12 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { useTourModal } from '@/lib/tour-modal-context'
 
-const USE_CASES: { icon: string; label: string }[] = [
-  { icon: 'mic', label: 'Podcasts' },
-  { icon: 'smart_display', label: 'VSLs' },
-  { icon: 'groups', label: 'Webinars' },
-  { icon: 'school', label: 'Courses' },
-  { icon: 'phone_iphone', label: 'Social' },
+const USE_CASES: { icon: string; label: string; href: string }[] = [
+  { icon: 'mic', label: 'Podcasts', href: '/studios/podcast-studio-tampa' },
+  { icon: 'smart_display', label: 'VSLs', href: '/studios/vsl-meta-ads-tampa' },
+  { icon: 'groups', label: 'Webinars', href: '/studios/course-webinar-tampa' },
+  { icon: 'school', label: 'Courses', href: '/studios/course-webinar-tampa' },
+  { icon: 'phone_iphone', label: 'YouTube & Social', href: '/studios/youtube-studio-tampa' },
 ]
 
 export function Hero() {
@@ -106,18 +106,30 @@ export function Hero() {
         style={{ animationDelay: '420ms' }}
       >
         <div className="max-w-container-max mx-auto px-6 md:px-margin-edge py-5 md:py-6 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-8">
-          <ul className="flex items-center gap-x-5 md:gap-x-7 gap-y-2 flex-wrap justify-center">
-            {USE_CASES.map((uc) => (
-              <li key={uc.label} className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-heritage-gold text-[18px] leading-none">
-                  {uc.icon}
-                </span>
-                <span className="text-[10px] md:text-[11px] tracking-[0.25em] uppercase text-white whitespace-nowrap">
-                  {uc.label}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col md:flex-row items-center gap-3 md:gap-6">
+            <p className="text-[10px] md:text-[11px] tracking-[0.3em] uppercase text-heritage-gold whitespace-nowrap">
+              What are you making?
+              <span aria-hidden="true" className="ml-1.5 md:hidden">&darr;</span>
+              <span aria-hidden="true" className="ml-1.5 hidden md:inline">&rarr;</span>
+            </p>
+            <ul className="flex items-center gap-x-5 md:gap-x-7 gap-y-3 flex-wrap justify-center">
+              {USE_CASES.map((uc) => (
+                <li key={uc.label}>
+                  <a
+                    href={uc.href}
+                    className="group flex items-center gap-2 py-1 -my-1 active:opacity-70 transition-opacity"
+                  >
+                    <span className="material-symbols-outlined text-heritage-gold text-[18px] leading-none">
+                      {uc.icon}
+                    </span>
+                    <span className="text-[10px] md:text-[11px] tracking-[0.25em] uppercase text-white whitespace-nowrap pb-1 border-b border-heritage-gold/50 group-hover:text-heritage-gold group-hover:border-heritage-gold transition-colors">
+                      {uc.label}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="flex items-center gap-3 text-[10px] md:text-[11px] tracking-[0.25em] uppercase text-ivory/80 whitespace-nowrap">
             <span>
               From <span className="text-heritage-gold">$300</span> / 90 min
