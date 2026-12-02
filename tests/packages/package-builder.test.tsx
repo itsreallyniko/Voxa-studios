@@ -135,7 +135,8 @@ describe('builder layout and copy', () => {
 
   it('edit level one-liners name what each level adds', () => {
     setup()
-    expect(screen.getByText(/cuts, color, audio, slides or screen recording placed in/i)).toBeTruthy()
+    expect(screen.getByText(/cuts, pacing, slides or screen recording placed in/i)).toBeTruthy()
+    expect(screen.getByText(/color and audio are included on every package/i)).toBeTruthy()
     expect(screen.getByText(/titles, lower thirds, text callouts, captions, intro\/outro/i)).toBeTruthy()
     expect(screen.getByText(/animated graphics, b-roll, zooms, music and sound design/i)).toBeTruthy()
   })

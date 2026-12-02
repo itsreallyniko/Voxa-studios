@@ -12,7 +12,7 @@ import {
   type PackageQuote,
 } from '@/lib/packages/pricing'
 import { Advertorial } from './advertorial'
-import { ONE_LINER } from './edit-level-cards'
+import { ONE_LINER, STANDARD_NOTE } from './edit-level-cards'
 import { PackageBuilder } from './package-builder'
 import { PackageCheckout } from './package-checkout'
 import { scrollToBuild } from './step-heading'
@@ -67,6 +67,7 @@ export function PackagePageView({ page }: { page: PackagePage }) {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-sm text-ivory/60">{STANDARD_NOTE}</p>
           </div>
         </section>
 
