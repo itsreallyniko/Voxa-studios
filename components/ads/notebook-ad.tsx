@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { AdSize, NotebookAd } from '@/lib/content/ads/types'
-import { AdFooter, AdFrame, EDGE, FONTS, GRAIN, INK } from './ad-frame'
+import { AdFrame, EDGE, FONTS, GRAIN, INK } from './ad-frame'
 
 const LINE = 92
 /** Default backdrop: the Horizon desk, softened so the note reads as sitting on it. */
@@ -43,9 +43,9 @@ export function NotebookAdView({ ad, size }: { ad: NotebookAd; size: AdSize }) {
         style={{
           position: 'absolute',
           left: square ? 200 : 150,
-          top: square ? 70 : 110,
+          top: square ? 90 : 140,
           width: square ? 680 : 780,
-          height: square ? 600 : 760,
+          height: square ? 640 : 800,
           transform: 'rotate(-2.5deg)',
           background: '#F3EEE3',
           backgroundImage: `${GRAIN}, linear-gradient(160deg, rgba(255,255,255,0.5) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.05) 100%), repeating-linear-gradient(#0000 0 ${LINE - 2}px, rgba(96,128,160,0.28) ${LINE - 2}px ${LINE}px)`,
@@ -90,7 +90,7 @@ export function NotebookAdView({ ad, size }: { ad: NotebookAd; size: AdSize }) {
           position: 'absolute',
           left: EDGE,
           right: EDGE,
-          bottom: square ? 170 : 190,
+          bottom: square ? 90 : 110,
           color: INK.ivory,
           fontSize: square ? 64 : 74,
           lineHeight: 1.06,
@@ -101,7 +101,6 @@ export function NotebookAdView({ ad, size }: { ad: NotebookAd; size: AdSize }) {
       >
         {ad.caption} <span style={{ color: INK.goldText }}>{ad.captionAccent}</span>
       </div>
-      <AdFooter tone="dark" label="Voxa Journal" />
     </AdFrame>
   )
 }

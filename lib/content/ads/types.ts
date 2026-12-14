@@ -29,9 +29,10 @@ export type NotebookAd = AdBase & {
 /** Style C: a list post that reads like feed content. */
 export type ListPostAd = AdBase & {
   style: 'C'
+  /** Small caps label above the title; defaults to 'A quick check'. */
+  eyebrow?: string
   title: string
   items: string[]
-  more: string
 }
 
 /** Style D: an editorial article card over a real Voxa set photo. */

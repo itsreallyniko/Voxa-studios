@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import type { AdSize, ListPostAd } from '@/lib/content/ads/types'
-import { AdFooter, AdFrame, EDGE, Eyebrow, FONTS, GRAIN, INK } from './ad-frame'
+import { AdFrame, EDGE, Eyebrow, FONTS, GRAIN, INK } from './ad-frame'
 
 /** Keeps hyphenated words like "know-how" on one line. */
 function NoBreakHyphens({ text }: { text: string }) {
@@ -21,10 +21,10 @@ export function ListPostAdView({ ad, size }: { ad: ListPostAd; size: AdSize }) {
   return (
     <AdFrame size={size} style={{ background: INK.ivory, color: INK.obsidian }}>
       <div style={{ position: 'absolute', inset: 0, backgroundImage: GRAIN, opacity: 0.9 }} />
-      <div style={{ position: 'absolute', left: EDGE, right: EDGE, top: square ? 72 : 88, bottom: square ? 190 : 200, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <div style={{ position: 'absolute', left: EDGE, right: EDGE, top: square ? 72 : 88, bottom: square ? 72 : 88, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: square ? 28 : 40 }}>
           <div style={{ width: 48, height: 2, background: INK.gold }} />
-          <Eyebrow color={INK.goldDeep}>A quick check</Eyebrow>
+          <Eyebrow color={INK.goldDeep}>{ad.eyebrow ?? 'A quick check'}</Eyebrow>
         </div>
         <div
           style={{
@@ -60,7 +60,6 @@ export function ListPostAdView({ ad, size }: { ad: ListPostAd; size: AdSize }) {
           ))}
         </ol>
       </div>
-      <AdFooter tone="light" label={ad.more} />
     </AdFrame>
   )
 }

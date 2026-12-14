@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { VoxaLogo } from '@/components/voxa-logo'
 import { AD_SIZES, type AdSize } from '@/lib/content/ads/types'
 
 export const INK = {
@@ -55,7 +54,7 @@ export function Eyebrow({ children, color }: { children: ReactNode; color: strin
   )
 }
 
-/** Bottom brand row: the real Voxa mark on the left, a quiet label on the right. */
+/** Bottom meta row under a thin rule (no logo or CTA: Meta adds its own button). */
 export function AdFooter({ tone, label }: { tone: 'dark' | 'light'; label: string }) {
   const ink = tone === 'dark' ? INK.ivory : INK.obsidian
   return (
@@ -64,17 +63,17 @@ export function AdFooter({ tone, label }: { tone: 'dark' | 'light'; label: strin
         position: 'absolute',
         left: EDGE,
         right: EDGE,
-        bottom: 64,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingTop: 28,
+        bottom: 72,
+        paddingTop: 26,
         borderTop: `2px solid ${tone === 'dark' ? 'rgba(245,240,232,0.14)' : 'rgba(13,13,13,0.12)'}`,
+        fontSize: 26,
+        letterSpacing: '0.04em',
+        color: ink,
+        opacity: 0.6,
         zIndex: 3,
       }}
     >
-      <VoxaLogo style={{ height: 52, width: 'auto', color: ink }} />
-      <span style={{ fontSize: 26, letterSpacing: '0.04em', color: ink, opacity: 0.6 }}>{label}</span>
+      {label}
     </div>
   )
 }

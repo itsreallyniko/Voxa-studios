@@ -1,7 +1,6 @@
 import type { Ad } from './types'
 
 const META = '6 min read · Voxa Journal'
-const MORE = 'Read the full story →'
 const HEADLINE = 'Turn what you teach into a course'
 
 // First batch for the course article: B × 2, C × 3, D × 3. Copy follows the
@@ -50,7 +49,6 @@ export const courseIncomeAds: Ad[] = [
       'Clients ask “do you have something I can watch?”',
       'You’ve outlined it… twice',
     ],
-    more: MORE,
     primaryText:
       'Sound familiar? The course is becoming what the book used to be for experts. A short read on what changed, and why it is still early.',
     headline: HEADLINE,
@@ -60,16 +58,16 @@ export const courseIncomeAds: Ad[] = [
     id: 'c-legal',
     style: 'C',
     niche: 'attorneys',
-    title: '4 signs your legal know-how should be a course:',
+    eyebrow: 'Fair questions',
+    title: 'What attorneys ask about online courses',
     items: [
-      'Clients ask the same process questions before every consult',
-      'You walk every new client through the same steps',
-      'Your best explanations live in long emails',
-      'You’ve thought about a client guide. More than once.',
+      'Isn’t this just for internet gurus?',
+      'Who buys a course from a lawyer?',
+      'Do I need a big following?',
+      'What would I even teach?',
     ],
-    more: MORE,
     primaryText:
-      'Clients ask the same questions before every consult. A short read on how attorneys and other experts are recording what they explain every week.',
+      'Fair questions. A short, sourced read on what’s really going on with online courses and who’s making them.',
     headline: 'Turn your expertise into a course',
     description: '6 min read',
   },
@@ -77,16 +75,16 @@ export const courseIncomeAds: Ad[] = [
     id: 'c-realestate',
     style: 'C',
     niche: 'real estate trainers',
-    title: '4 signs your agent training should be a course:',
+    eyebrow: 'Fair questions',
+    title: 'What trainers ask before recording onboarding',
     items: [
-      'New agents ask you the same ten questions',
-      'You run the same onboarding every quarter',
-      'Your best advice lives in old Zoom recordings',
-      'You’ve thought about it. More than once.',
+      'Isn’t everyone selling a course now?',
+      'Will agents actually watch it?',
+      'How long does recording take?',
+      'Does it replace live training?',
     ],
-    more: MORE,
     primaryText:
-      'If you train agents, you’ve already built the curriculum. A short read on how trainers are turning it into a course instead of another Zoom call.',
+      'Fair questions. A short, sourced read on what’s really going on with online courses, and why trainers are recording onboarding once.',
     headline: 'Turn your training into a course',
     description: '6 min read',
   },
