@@ -10,6 +10,11 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-26-meta-advertorial-funnel-design.md`
 
+**Synced with main 2026-12-14:** builder is now framed as an "instant estimate" (`ESTIMATE_INTRO` from
+`lib/content/packages`); `trackPackageDeepRead` is gone (replaced by `trackPackageEditPreviewPlay`);
+`PackageType` includes `'youtube'`. The article's build section uses the heading "Get an instant estimate"
+plus `ESTIMATE_INTRO`, and the Voxa section shows `EditLevelViewer` for the course type. Test baseline: 251.
+
 ## Global Constraints
 
 - Article and builder events never push `generate_lead` or `tour_booked` (they feed Google Ads bidding). New events use their own names.
@@ -301,7 +306,7 @@ This is a writing and research task; no new code.
 - Create: `docs/meta-pixel-setup.md`
 
 - [ ] **Step 1: Write the doc** for Niko, plain language: (1) In GTM-NZZ4TJW5, check there is no Meta/Facebook pixel tag (if there is, pause it, or PageView double-counts). (2) Events Manager → pixel `1593674719424943` → Test events: open the article on a preview, scroll to the end, start the builder; expect PageView, ViewContent, ArticleDeepRead, BuilderStart. (3) Create custom conversion "Article deep read" from the `ArticleDeepRead` custom event. (4) Create audience "Course article deep readers, 30 days" = ArticleDeepRead (article = course-income) excluding Lead. (5) Ads link: use the `url` column from `ads-out/<slug>/manifest.csv`. (6) Note: Conversions API is a later step; optimize on ArticleDeepRead only after ~50 per week.
-- [ ] **Step 2: Run `npx vitest run`** — Expected: all tests PASS (previous count 263 plus new).
+- [ ] **Step 2: Run `npx vitest run`** — Expected: all tests PASS (baseline 251 plus new).
 - [ ] **Step 3: Run `npx tsc --noEmit`** — Expected: no errors.
 - [ ] **Step 4: Run `npm run build`** — Expected: success; output lists `/read/course-income` as static; `/ad-render` routes present but 404 in prod (`npm start` then `curl -s -o /dev/null -w "%{http_code}" localhost:3000/ad-render/course-income/manifest` → `404`).
 - [ ] **Step 5: Browser check** with `npm run dev` at 375×812 and desktop: `/read/course-income` reads well, hero photo loads, stat footnotes link to sources, CTA scrolls to builder, builder → contact → call step renders; console shows `[dataLayer] article_view`, `article_scroll` 25/50/75/100, `article_deep_read`, section views, `package_builder_start` with `source: 'article'`. Do not submit real bookings.

@@ -78,8 +78,13 @@ Meta static ad (style B/C/D) → /read/<article> → package builder (on the art
 - Vercel Preview uses LIVE Stripe keys: no payment tests on previews (the builder no longer takes deposits,
   but keep the rule).
 - Tracking IDs: GTM-NZZ4TJW5, GA4 G-MCKPYERLBD, Google Ads AW-18527368879.
-- The package builder lives on `feature/package-builder` (PR #2, not merged; `/packages/course` is 404 in
-  production). The article can only go live after PR #2 merges or ships with it.
+- **Update 2026-12-14 (synced with main):** PR #2 and PR #3 are merged and the package pages are live. Since
+  this spec was written, main reframed the builder as an **instant estimate** ("Get an instant estimate",
+  `ESTIMATE_INTRO`), replaced the package-page advertorial story with a short `PackageHero` (so
+  `use-deep-read`/`package_deep_read` no longer exist), added edit-level preview videos (`EditLevelViewer`),
+  added a **YouTube** package page (`PackageType` now includes `'youtube'`), and added booking-wizard step
+  tracking. Niko wants low, non-intimidating builder defaults. The article's end section uses the same
+  "instant estimate" framing and may embed `EditLevelViewer`; a YouTube article becomes possible later.
 - Disk now has ample space (~99 GB); Playwright's Chromium is already in `~/Library/Caches/ms-playwright`.
 
 ## Approaches considered (ad maker)
