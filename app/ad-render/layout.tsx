@@ -10,6 +10,8 @@ export const metadata: Metadata = { robots: { index: false, follow: false } }
 export default function AdRenderLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`${caveat.variable} ${serif.variable}`} style={{ padding: 40, background: '#222' }}>
+      {/* The root layout's fixed site nav would land on top of the screenshot. */}
+      <style>{'.nav-mount{display:none!important}'}</style>
       {children}
     </div>
   )

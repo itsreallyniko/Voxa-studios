@@ -39,6 +39,17 @@ await page.route(/(facebook\.(com|net)|googletagmanager\.com|google-analytics\.c
 for (const row of manifest.rows) {
   await page.goto(`${base}${row.renderPath}`, { waitUntil: 'networkidle' })
   await page.evaluate(() => document.fonts.ready)
+  // A stale dev build (e.g. `npm run build` while `npm run dev` runs) drops the
+  // next/font CSS and every ad silently falls back to Times. Refuse to export.
+  const fontsOk = await page.evaluate(() => {
+    const cs = getComputedStyle(document.querySelector('[data-ad]'))
+    return ['--font-dm-sans', '--font-instrument-serif', '--font-caveat'].every((v) => cs.getPropertyValue(v).trim())
+  })
+  if (!fontsOk) {
+    await browser.close()
+    console.error(`\nFonts did not load on ${row.renderPath}. Stop the dev server, delete .next, run \`npm run dev\` again and retry.`)
+    process.exit(1)
+  }
   await page.locator('[data-ad]').screenshot({ path: path.join(outDir, row.file) })
   process.stdout.write('.')
 }

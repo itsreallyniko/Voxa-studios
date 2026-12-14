@@ -39,7 +39,7 @@ export const courseIncomeArticle: Article = {
         },
         {
           kind: 'p',
-          text: 'What is new now is **who is teaching.** Filming, hosting and selling a course used to need a university or a publisher behind you. Today a personal trainer, a therapist or a bookkeeper can publish a course the way an author once published a book, without anyone’s permission.',
+          text: 'What is new now is **who is teaching.** Filming, hosting and selling a course used to need a university or a publisher behind you. Today a personal trainer, an attorney or a bookkeeper can publish a course the way an author once published a book, without anyone’s permission.',
         },
         {
           kind: 'stat',
@@ -89,7 +89,7 @@ export const courseIncomeArticle: Article = {
           kind: 'list',
           items: [
             'A fitness coach turns a 12-week program into lessons clients follow before work.',
-            'A wellness practitioner records the tools taught in every first session, so clients can return to them between visits.',
+            'An attorney records the plain-language explanations every new client needs, so consultations can start further along.',
             'A real estate trainer turns new-agent onboarding into a short series instead of repeating it every quarter.',
             'A business coach records the answers to the questions every new client asks in their first month.',
           ],
