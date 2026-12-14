@@ -9,10 +9,10 @@ import { quotePackage, type PackageConfig } from '@/lib/packages/pricing'
 const course = PACKAGE_PAGES.course
 const vsl = PACKAGE_PAGES.vsl
 
-function setup(page = course, onContinue = vi.fn()) {
+function setup(page = course, onContinue = vi.fn(), article?: string) {
   const utils = render(
     <TourModalProvider>
-      <PackageBuilder page={page} onContinue={onContinue} />
+      <PackageBuilder page={page} onContinue={onContinue} article={article} />
     </TourModalProvider>
   )
   return { onContinue, ...utils }
@@ -84,6 +84,14 @@ describe('PackageBuilder', () => {
     fireEvent.click(screen.getByRole('button', { name: /Increase lessons/i }))
     fireEvent.click(screen.getByRole('button', { name: /I already have footage/ }))
     expect(events('package_builder_start')).toHaveLength(1)
+  })
+
+  it('tags builder events with the article when embedded in one', () => {
+    setup(course, vi.fn(), 'course-income')
+    fireEvent.click(screen.getByRole('button', { name: /Increase lessons/i }))
+    expect(events('package_builder_start')[0]).toMatchObject({ source: 'article', article: 'course-income' })
+    fireEvent.click(screen.getAllByRole('button', { name: 'Book a free tour' })[0])
+    expect(events('package_tour_click')[0]).toMatchObject({ source: 'article', article: 'course-income' })
   })
 
   it('tour link tracks and opens the modal', async () => {

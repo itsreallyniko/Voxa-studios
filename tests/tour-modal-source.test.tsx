@@ -2,13 +2,13 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { TourModalProvider, useTourModal } from '@/lib/tour-modal-context'
 
-function Opener({ withOptions }: { withOptions: boolean }) {
+function Opener({ withOptions, article }: { withOptions: boolean; article?: string }) {
   const { open } = useTourModal()
   return (
     <button
       onClick={() =>
         withOptions
-          ? open({ source: 'package', pageType: 'course', packageSummary: '12 lessons…' })
+          ? open({ source: 'package', pageType: 'course', packageSummary: '12 lessons…', article })
           : open()
       }
     >
@@ -43,10 +43,10 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function bookTour(withOptions: boolean) {
+async function bookTour(withOptions: boolean, article?: string) {
   render(
     <TourModalProvider>
-      <Opener withOptions={withOptions} />
+      <Opener withOptions={withOptions} article={article} />
     </TourModalProvider>
   )
   fireEvent.click(screen.getByText('open-tour'))
@@ -83,5 +83,13 @@ describe('source-aware tour modal', () => {
     expect(events()).toContain('tour_booked')
     expect(events()).not.toContain('package_tour_booked')
     expect(bookingBody.packageSummary).toBeUndefined()
+  })
+
+  it('article tour keeps skipping studio conversions and tags the article', async () => {
+    await bookTour(true, 'course-income')
+    expect(events()).not.toContain('generate_lead')
+    expect(events()).not.toContain('tour_booked')
+    const booked = window.dataLayer!.find((e) => e.event === 'package_tour_booked')
+    expect(booked).toMatchObject({ source: 'article', article: 'course-income' })
   })
 })

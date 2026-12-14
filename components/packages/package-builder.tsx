@@ -30,6 +30,8 @@ import {
 type Props = {
   page: PackagePage
   onContinue: (args: { config: PackageConfig; quote: PackageQuote }) => void
+  /** Article slug when the builder is embedded in a /read/<slug> article. */
+  article?: string
 }
 
 const LENGTHS: LengthTier[] = ['short', 'medium', 'long']
@@ -108,7 +110,7 @@ function Stepper({
   )
 }
 
-export function PackageBuilder({ page, onContinue }: Props) {
+export function PackageBuilder({ page, onContinue, article }: Props) {
   const { open } = useTourModal()
   const d = page.defaults
   const [videos, setVideos] = useState(d.videos)
@@ -123,7 +125,7 @@ export function PackageBuilder({ page, onContinue }: Props) {
   const touch = () => {
     if (started.current) return
     started.current = true
-    trackPackageBuilderStart(page.slug)
+    trackPackageBuilderStart(page.slug, article)
   }
 
   const suggested = suggestRecordMinutes(videos, length)
@@ -152,11 +154,12 @@ export function PackageBuilder({ page, onContinue }: Props) {
   }
 
   const handleTour = () => {
-    trackPackageTourClick(page.slug, quote.rangeLow)
+    trackPackageTourClick(page.slug, quote.rangeLow, article)
     open({
       source: 'package',
       pageType: page.slug,
       packageSummary: summarizePackage(page, config, quote),
+      ...(article ? { article } : {}),
     })
   }
   const go = () => onContinue({ config, quote })

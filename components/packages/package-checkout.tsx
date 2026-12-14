@@ -16,12 +16,14 @@ type Step = 'contact' | 'call'
 
 type Props = {
   page: PackagePage
+  /** Article slug when embedded in a /read/<slug> article. */
+  article?: string
   config: PackageConfig
   quote: PackageQuote
   onBack: () => void
 }
 
-export function PackageCheckout({ page, config, quote, onBack }: Props) {
+export function PackageCheckout({ page, config, quote, onBack, article }: Props) {
   const [step, setStep] = useState<Step>('contact')
   const [form, setForm] = useState({ name: '', email: '', phone: '', notes: '', website: '' })
   const [error, setError] = useState<string | null>(null)
@@ -49,7 +51,7 @@ export function PackageCheckout({ page, config, quote, onBack }: Props) {
     } catch {
       // A failed lead POST never blocks the visitor from the next step.
     }
-    trackPackageContactSubmit(page.slug, quote.rangeLow)
+    trackPackageContactSubmit(page.slug, quote.rangeLow, article)
     setSubmitting(false)
     setStep('call')
   }
@@ -60,6 +62,7 @@ export function PackageCheckout({ page, config, quote, onBack }: Props) {
         <StepHeading>Book your free vision call</StepHeading>
         <PackageCall
           pageType={page.slug}
+          article={article}
           notes={summary}
           name={form.name.trim()}
           email={form.email.trim()}

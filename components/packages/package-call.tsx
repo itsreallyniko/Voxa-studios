@@ -9,11 +9,13 @@ import type { PackageType } from '@/lib/packages/pricing'
 
 export function PackageCall({
   pageType,
+  article,
   notes,
   name,
   email,
 }: {
   pageType: PackageType
+  article?: string
   notes: string
   // Prefilled so visitors don't retype what they gave on the contact step.
   name?: string
@@ -30,13 +32,13 @@ export function PackageCall({
       if (!mounted) return
       cal('on', {
         action: 'bookingSuccessful',
-        callback: () => trackPackageCallBooked(pageType),
+        callback: () => trackPackageCallBooked(pageType, article),
       })
     })()
     return () => {
       mounted = false
     }
-  }, [calSlug, pageType])
+  }, [calSlug, pageType, article])
 
   if (!calSlug) {
     return (

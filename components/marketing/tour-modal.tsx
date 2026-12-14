@@ -219,7 +219,7 @@ export function TourModal() {
       setStatus('idle')
       track('Schedule', { content_name: 'Studio Tour' })
       if (options?.source === 'package') {
-        trackPackageTourBooked(options.pageType, result.uid)
+        trackPackageTourBooked(options.pageType, result.uid, options.article)
         return
       }
       const emailHash = await sha256Hex(email.trim())
