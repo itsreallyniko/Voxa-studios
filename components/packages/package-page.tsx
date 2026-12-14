@@ -25,7 +25,7 @@ export function BuildSection({ page, article }: { page: PackagePage; article?: s
       <PackageCheckout page={page} article={article} {...pending} onBack={() => setPending(null)} />
     </div>
   ) : (
-    <PackageBuilder page={page} article={article} onContinue={setPending} />
+    <PackageBuilder page={page} article={article} barOnlyInView={!!article} onContinue={setPending} />
   )
 }
 

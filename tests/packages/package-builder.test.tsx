@@ -169,3 +169,33 @@ describe('formatRange', () => {
     expect(formatRange({ rangeLow: 700, rangeHigh: 750 })).toBe('$700–$750')
   })
 })
+
+describe('mobile bar inside an article', () => {
+  it('stays hidden until the builder scrolls into view', async () => {
+    const { act } = await import('@testing-library/react')
+    let fire: (visible: boolean) => void = () => {}
+    class IO {
+      constructor(cb: (entries: { isIntersecting: boolean }[]) => void) {
+        fire = (v) => cb([{ isIntersecting: v }])
+      }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal('IntersectionObserver', IO)
+    render(
+      <TourModalProvider>
+        <PackageBuilder page={course} onContinue={vi.fn()} article="course-income" barOnlyInView />
+      </TourModalProvider>
+    )
+    expect(screen.queryByTestId('estimate-bar')).toBeNull()
+    act(() => fire(true))
+    expect(screen.getByTestId('estimate-bar')).toBeTruthy()
+    act(() => fire(false))
+    expect(screen.queryByTestId('estimate-bar')).toBeNull()
+  })
+
+  it('package pages keep the bar visible from the start', () => {
+    setup()
+    expect(screen.getByTestId('estimate-bar')).toBeTruthy()
+  })
+})

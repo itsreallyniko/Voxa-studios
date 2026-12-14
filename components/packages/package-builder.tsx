@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { useTourModal } from '@/lib/tour-modal-context'
 import { SCOPE_NOTE, SEND_FILES_NOTE, type PackagePage } from '@/lib/content/packages'
@@ -32,6 +32,8 @@ type Props = {
   onContinue: (args: { config: PackageConfig; quote: PackageQuote }) => void
   /** Article slug when the builder is embedded in a /read/<slug> article. */
   article?: string
+  /** Show the fixed mobile estimate bar only while the builder is on screen (articles). */
+  barOnlyInView?: boolean
 }
 
 const LENGTHS: LengthTier[] = ['short', 'medium', 'long']
@@ -110,7 +112,7 @@ function Stepper({
   )
 }
 
-export function PackageBuilder({ page, onContinue, article }: Props) {
+export function PackageBuilder({ page, onContinue, article, barOnlyInView = false }: Props) {
   const { open } = useTourModal()
   const d = page.defaults
   const [videos, setVideos] = useState(d.videos)
@@ -121,6 +123,21 @@ export function PackageBuilder({ page, onContinue, article }: Props) {
   const [clips, setClips] = useState(d.clips)
   const [barOpen, setBarOpen] = useState(false)
   const started = useRef(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    if (!barOnlyInView) return
+    const el = rootRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true)
+      return
+    }
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [barOnlyInView])
+  const showBar = !barOnlyInView || inView
 
   const touch = () => {
     if (started.current) return
@@ -189,7 +206,7 @@ export function PackageBuilder({ page, onContinue, article }: Props) {
   )
 
   return (
-    <div className="pb-28 lg:pb-0">
+    <div ref={rootRef} className="pb-28 lg:pb-0">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
         <div className="min-w-0 space-y-10">
           <Section title="What do you need?">
@@ -295,7 +312,8 @@ export function PackageBuilder({ page, onContinue, article }: Props) {
       </div>
 
       {/* Mobile bottom bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-obsidian/95 backdrop-blur lg:hidden">
+      {showBar && (
+      <div data-testid="estimate-bar" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-obsidian/95 backdrop-blur lg:hidden">
         <div className="mx-auto max-w-lg px-4 py-3">
           <button
             type="button"
@@ -322,6 +340,7 @@ export function PackageBuilder({ page, onContinue, article }: Props) {
           )}
         </div>
       </div>
+      )}
     </div>
   )
 }
