@@ -41,6 +41,8 @@ export type EditorialAd = AdBase & {
   title: string
   meta: string
   photo: string
+  /** CSS object-position for the photo; default 'center 45%'. */
+  photoPosition?: string
 }
 
 export type Ad = NotebookAd | ListPostAd | EditorialAd

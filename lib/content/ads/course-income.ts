@@ -112,7 +112,8 @@ export const courseIncomeAds: Ad[] = [
     kicker: 'Tampa · Law',
     title: 'Why attorneys are recording the explanations they give every client',
     meta: META,
-    photo: '/executive/Gallery Images Desk/Desk_Side.JPG',
+    photo: '/executive/Gallery Images Desk/Preview_Desk.JPG',
+    photoPosition: 'center 60%',
     primaryText:
       'Part book, part class, part conversation. A short read on why attorneys are recording the explanations they give every client.',
     headline: 'Turn your expertise into a course',
@@ -125,7 +126,8 @@ export const courseIncomeAds: Ad[] = [
     kicker: 'Tampa · Real Estate',
     title: 'Why trainers are turning agent onboarding into a course',
     meta: META,
-    photo: '/executive/Gallery Images Desk/Preview_Desk.JPG',
+    photo: '/executive/Gallery Images Desk/BTS_Desk.JPG',
+    photoPosition: 'center 78%',
     primaryText:
       'Same onboarding, every quarter? A short read on why trainers are recording it once.',
     headline: 'Turn your training into a course',

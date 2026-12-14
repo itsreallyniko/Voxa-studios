@@ -32,7 +32,8 @@ await mkdir(outDir, { recursive: true })
 
 // Uses the installed Google Chrome, so no Playwright browser download is needed.
 const browser = await chromium.launch({ channel: 'chrome' })
-const page = await browser.newPage({ viewport: { width: 1200, height: 1500 }, deviceScaleFactor: 1 })
+// Rendered at 2x (2160 px wide) so type and photos stay crisp after Meta recompresses them.
+const page = await browser.newPage({ viewport: { width: 1200, height: 1500 }, deviceScaleFactor: 2 })
 // Keep dev renders out of analytics.
 await page.route(/(facebook\.(com|net)|googletagmanager\.com|google-analytics\.com)/, (r) => r.abort())
 
