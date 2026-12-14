@@ -14,7 +14,7 @@ Pixel: **1593674719424943**
 | `ViewContent` | standard | article opens | `content_name` = article slug, `content_category` = package type |
 | `ArticleDeepRead` | custom | reader reaches 75% of the article | `article` = slug |
 | `BuilderStart` | custom | first change in the estimate builder on an article | `article`, `package_type` |
-| `Lead` | standard | a vision call is booked from the builder (also fires for studio tour forms) | `content_category`, `article` |
+| `Lead` | standard | a vision call is booked from the builder. Studio tour forms on the main site send their own Lead; opening the tour form from an article does not. | `content_category`, `article` |
 
 ## 1. Check GTM for a second pixel
 

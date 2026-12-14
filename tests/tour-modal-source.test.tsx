@@ -93,3 +93,33 @@ describe('source-aware tour modal', () => {
     expect(booked).toMatchObject({ source: 'article', article: 'course-income' })
   })
 })
+
+describe('Meta Lead on tour modal open', () => {
+  afterEach(() => {
+    delete window.fbq
+  })
+
+  async function openModal(withOptions: boolean) {
+    const fbq = vi.fn()
+    window.fbq = fbq
+    render(
+      <TourModalProvider>
+        <Opener withOptions={withOptions} article="course-income" />
+      </TourModalProvider>
+    )
+    fireEvent.click(screen.getByText('open-tour'))
+    await screen.findByPlaceholderText('Jane Founder')
+    return fbq
+  }
+
+  it('studio tour still sends Lead when the modal opens', async () => {
+    const fbq = await openModal(false)
+    expect(fbq).toHaveBeenCalledWith('track', 'Lead', { content_name: 'Tour Form' })
+  })
+
+  it('package/article tour does not send Lead just for opening the modal', async () => {
+    const fbq = await openModal(true)
+    expect(fbq.mock.calls.some((c) => c[1] === 'Lead')).toBe(false)
+  })
+})
+

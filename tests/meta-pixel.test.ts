@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { track, trackCustom } from '@/lib/meta-pixel'
+import { track, trackCustom, flushPending } from '@/lib/meta-pixel'
 
 afterEach(() => {
   delete window.fbq
+  delete window.__fbqPending
 })
 
 describe('meta pixel helpers', () => {
@@ -33,5 +34,20 @@ describe('meta pixel helpers', () => {
       track('Lead')
       trackCustom('BuilderStart')
     }).not.toThrow()
+  })
+
+  it('queues events sent before the pixel loads and replays them once it does', () => {
+    delete window.fbq
+    track('ViewContent', { content_name: 'course-income' })
+    trackCustom('BuilderStart')
+    const fbq = vi.fn()
+    window.fbq = fbq
+    flushPending()
+    expect(fbq.mock.calls).toEqual([
+      ['track', 'ViewContent', { content_name: 'course-income' }],
+      ['trackCustom', 'BuilderStart'],
+    ])
+    flushPending()
+    expect(fbq).toHaveBeenCalledTimes(2)
   })
 })
