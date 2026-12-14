@@ -4,7 +4,7 @@ const META = '5 min read · Voxa Journal'
 const MORE = 'Read the full story →'
 const HEADLINE = 'Turn what you teach into a course'
 
-// First batch for the course article: B × 3, C × 4, D × 4. Copy follows the
+// First batch for the course article: B × 2, C × 3, D × 3. Copy follows the
 // voxa-social-content checklist: short lines, plain voice, no claims we can't
 // back, scope stays flexible. Niko signs off before export for real.
 export const courseIncomeAds: Ad[] = [
@@ -21,25 +21,6 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'A generation ago, experts wrote a book. Now more of them record a course. A short read on what changed, and why it is still early.',
     headline: HEADLINE,
-    description: '5 min read',
-  },
-  {
-    id: 'b-fitness',
-    style: 'B',
-    niche: 'fitness coaches',
-    noteTitle: '12-week program',
-    noteLines: [
-      { text: 'outline phases', struck: true },
-      { text: 'write workouts', struck: true },
-      { text: 'build the PDF', struck: true },
-      { text: 'film the videos' },
-    ],
-    noteFinal: '…next month?',
-    caption: 'Your program is written.',
-    captionAccent: 'The filming isn’t.',
-    primaryText:
-      'Your program lives in your head and a PDF. More coaches are turning theirs into lessons clients follow on their own time. A short read on the shift.',
-    headline: 'Your program, as a course',
     description: '5 min read',
   },
   {
@@ -73,23 +54,6 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'Sound familiar? The course is becoming what the book used to be for experts. A short read on what changed, and why it is still early.',
     headline: HEADLINE,
-    description: '5 min read',
-  },
-  {
-    id: 'c-fitness',
-    style: 'C',
-    niche: 'fitness coaches',
-    title: '4 signs your training method should be a course:',
-    items: [
-      'Clients ask for the same plan every month',
-      'Your schedule is full by 9am',
-      'Followers keep asking “where do I start?”',
-      'You’ve written the program. Twice.',
-    ],
-    more: MORE,
-    primaryText:
-      'Your schedule fills up. Your method doesn’t have to. A short read on why trainers are recording what they teach.',
-    headline: 'Your method, as a course',
     description: '5 min read',
   },
   {
@@ -139,19 +103,6 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'A generation ago, an expert with something to teach wrote a book. Today, more of them record a course. Here is what changed.',
     headline: HEADLINE,
-    description: '5 min read',
-  },
-  {
-    id: 'd-fitness',
-    style: 'D',
-    niche: 'fitness coaches',
-    kicker: 'Tampa · Fitness',
-    title: 'Why trainers are recording their programs instead of repeating them',
-    meta: META,
-    photo: '/executive/Gallery Images Creator/Preview_Creator3.JPG',
-    primaryText:
-      'From shorthand lessons by mail to programs on your phone. A short read on why trainers are recording what they teach.',
-    headline: 'Your method, as a course',
     description: '5 min read',
   },
   {

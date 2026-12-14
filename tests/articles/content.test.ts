@@ -1,20 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { ARTICLES, getArticle, type Article, type Block } from '@/lib/content/articles'
-import { readMinutes } from '@/lib/articles/read-time'
-
-function blockText(b: Block): string {
-  switch (b.kind) {
-    case 'p':
-    case 'quote':
-      return b.text
-    case 'list':
-      return b.items.join(' ')
-    case 'stat':
-      return `${b.value} ${b.label}`
-    case 'callout':
-      return `${b.title} ${b.text}`
-  }
-}
+import { ARTICLES, getArticle, type Article } from '@/lib/content/articles'
+import { blockText, readMinutes } from '@/lib/articles/read-time'
 
 function valueText(a: Article): string {
   return [
@@ -31,6 +17,7 @@ describe.each(Object.values(ARTICLES))('article $slug', (article) => {
     for (const section of article.sections) {
       for (const b of section.blocks) {
         if (b.kind === 'stat') expect(ids.has(b.sourceId)).toBe(true)
+        if (b.kind === 'bars') for (const id of b.sourceIds) expect(ids.has(id)).toBe(true)
       }
     }
   })

@@ -43,7 +43,12 @@ for (const row of manifest.rows) {
   // next/font CSS and every ad silently falls back to Times. Refuse to export.
   const fontsOk = await page.evaluate(() => {
     const cs = getComputedStyle(document.querySelector('[data-ad]'))
-    return ['--font-dm-sans', '--font-instrument-serif', '--font-caveat'].every((v) => cs.getPropertyValue(v).trim())
+    // next/font falls back silently when a Google Fonts download fails; the
+    // variable then names only "__X_Fallback" families.
+    return ['--font-dm-sans', '--font-instrument-serif', '--font-caveat'].every((v) => {
+      const first = cs.getPropertyValue(v).split(',')[0].trim()
+      return first && !/fallback/i.test(first)
+    })
   })
   if (!fontsOk) {
     await browser.close()

@@ -10,6 +10,21 @@ export type Block =
   | { kind: 'quote'; text: string }
   | { kind: 'stat'; value: string; label: string; sourceId: string }
   | { kind: 'callout'; title: string; text: string }
+  /** Horizontal bar comparison. `highlight` rows draw in gold, the rest muted. */
+  | {
+      kind: 'bars'
+      title: string
+      rows: { label: string; value: number; display: string; highlight?: boolean }[]
+      note: string
+      sourceIds: string[]
+    }
+  /** Side-by-side comparison of two ways of working; always an illustration. */
+  | {
+      kind: 'compare'
+      title: string
+      columns: { heading: string; lines: string[]; result: string; highlight?: boolean }[]
+      note: string
+    }
 
 export type ArticleSection = { id: string; heading: string; blocks: Block[] }
 

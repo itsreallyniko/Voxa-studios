@@ -1,89 +1,80 @@
 import type { Article } from './types'
 
-// Value-first article about the course as a new medium: Voxa appears only in `voxaSection`. Every statistic is
+// Value-first explainer on the course as a new medium: Voxa appears only in `voxaSection`. Every statistic is
 // cited and was checked on the source page (2026-12-14).
 export const courseIncomeArticle: Article = {
   slug: 'course-income',
   packageType: 'course',
-  title: 'The Course Is the New Book: How Experts Are Sharing What They Know',
+  title: 'The Course Is the New Book: What the Numbers Say About Expert-Made Courses',
   description:
-    'A generation ago, experts with something to teach wrote a book. Now more of them record a course. A short look at what changed, what makes a course different, and why it is still early.',
-  kicker: 'Tampa · Ideas',
+    'Online learning is now more than twice the size of the book market. An explainer on who is making courses, how course income differs from hourly income, and why it is still early.',
+  kicker: 'Tampa · Explainer',
   headline: 'The course is the new book',
-  dek: 'A generation ago, an expert with something to teach wrote a book. Today, more of them record a course. Here is what changed, and why it is still early.',
+  dek: 'Online learning is now more than twice the size of the global book market, and growing faster. What the numbers say about who is making courses, how they earn, and why it is still early.',
   heroImage: {
     src: '/horizon/Gallery Images Creator/Horizon_Creator_Vertical.jpg',
     alt: 'A presenter set with a camera, lights and a teleprompter',
   },
   hook: [
-    'For most of history, learning from an expert meant one of two things: **being in the room with them, or reading what they wrote.** The book was how knowledge travelled beyond the room.',
-    'That is quietly changing. Coaches, trainers, therapists, consultants and craftspeople are recording what they teach as short video lessons, and people are buying those lessons the way they once bought books. It is one of the bigger shifts in how know-how moves from one person to another, and most people have not noticed it yet.',
+    'For most of the last century, an expert who wanted to teach beyond the room wrote a book. That is still true, but a second format has grown up beside it: **the self-paced video course,** made not only by universities but by trainers, attorneys, coaches and consultants.',
+    'This explainer looks at how large that shift has become, who is behind it, how the economics compare with teaching by the hour, and why most of it has not happened yet.',
   ],
   promise: [
-    'How learning by mail became learning on your phone',
-    'What makes a course different from a book, a class or a video',
-    'Why the expert-made course is still in its early days',
+    'How online learning compares with books, by the numbers',
+    'Who is making courses now, and how big their audiences are',
+    'How course income differs from hourly income',
+    'Why the market is still early',
   ],
   sections: [
     {
-      id: 'short-history',
-      heading: 'From shorthand by mail to lessons on your phone',
+      id: 'by-the-numbers',
+      heading: 'Online learning is now more than twice the size of books',
       blocks: [
         {
           kind: 'p',
-          text: 'Learning from someone you never meet is older than it looks. In the 1840s, Isaac Pitman taught his shorthand system by post in England: students copied passages and mailed them back for correction. For more than a century after that, “distance learning” mostly meant envelopes.',
+          text: 'Market estimates vary with how each industry is defined, but the direction is consistent. Online learning is already larger than the global book market, and it is growing more than twice as fast.',
+        },
+        {
+          kind: 'bars',
+          title: 'Estimated global market size',
+          rows: [
+            { label: 'Online learning, 2025', value: 325, display: '$325B', highlight: true },
+            { label: 'Online learning, 2031', value: 665, display: '$665B', highlight: true },
+            { label: 'Books, 2025', value: 143, display: '$143B' },
+            { label: 'Books, 2031', value: 193, display: '≈ $193B' },
+          ],
+          note: 'Online learning: Arizton forecast. Books: Fortune Business Insights 2025 value; the 2031 figure applies the report’s 5.1% yearly growth rate.',
+          sourceIds: ['arizton-elearning', 'fbi-books'],
         },
         {
           kind: 'p',
-          text: 'Radio and television classes followed, and then universities put whole lectures online. By 2012 those big open courses drew so much attention that The New York Times called it “The Year of the MOOC.”',
-        },
-        {
-          kind: 'p',
-          text: 'What is new now is **who is teaching.** Filming, hosting and selling a course used to need a university or a publisher behind you. Today a personal trainer, an attorney or a bookkeeper can publish a course the way an author once published a book, without anyone’s permission.',
+          text: 'Most of that learning happens on the learner’s own schedule rather than in a live class. That matters because self-paced lessons are the format an individual expert can realistically produce: recorded once, watched any time.',
         },
         {
           kind: 'stat',
-          value: '$325 billion',
-          label: 'The estimated size of the global e-learning market in 2025, with self-paced learning making up about 63% of it.',
+          value: '63%',
+          label: 'of the e-learning market in 2025 was self-paced, the largest single segment.',
           sourceId: 'arizton-elearning',
         },
       ],
     },
     {
-      id: 'what-a-course-is',
-      heading: 'Part book, part class, part conversation',
+      id: 'who-is-teaching',
+      heading: 'The new teachers are practitioners',
       blocks: [
         {
           kind: 'p',
-          text: 'A course is not just a long video, or a book with pictures, or a class without a classroom. It borrows something from each.',
-        },
-        {
-          kind: 'list',
-          items: [
-            '**From the book:** it is made once, and anyone can pick it up anywhere, at any hour.',
-            '**From the class:** it moves in order, one step at a time, toward something the learner can do at the end.',
-            '**From being in the room:** you see and hear the teacher. Their face, their tone and the way they show you something all come through.',
-          ],
-        },
-        {
-          kind: 'p',
-          text: 'That last part is what a book could never carry, and it is why courses suit practical skills so well. You can read about a deadlift, a breathing technique or a hard conversation with a client, but it is far easier to learn by watching someone do it.',
+          text: 'Online courses were once associated mainly with universities. Much of the growth now comes from independent experts selling directly. Kajabi, one of the larger platforms built for them, reported in 2025 that its creators had earned more than **$10 billion** since it launched in 2010.',
         },
         {
           kind: 'stat',
-          value: '63%',
-          label: 'of people would most like to learn about a product or service by watching a short video.',
-          sourceId: 'wyzowl-2026',
+          value: '$1.6 billion',
+          label: 'earned by health and fitness creators on Kajabi, its largest category, ahead of business and finance and personal development at $1.4 billion each.',
+          sourceId: 'netinfluencer-kajabi',
         },
-      ],
-    },
-    {
-      id: 'new-teachers',
-      heading: 'A new kind of teacher',
-      blocks: [
         {
           kind: 'p',
-          text: 'Some of the most useful courses being made today do not come from institutions at all. They come from practitioners: people who do the work every day and have found a way of doing it that works.',
+          text: 'The people behind those numbers are rarely famous. Typical examples look like this:',
         },
         {
           kind: 'list',
@@ -94,32 +85,76 @@ export const courseIncomeArticle: Article = {
             'A business coach records the answers to the questions every new client asks in their first month.',
           ],
         },
+      ],
+    },
+    {
+      id: 'audience-size',
+      heading: 'Audience size matters less than people assume',
+      blocks: [
         {
           kind: 'p',
-          text: 'In each case the course does not replace the person. It carries the part of their teaching that is the same every time, so their live time can go to the part that is not.',
+          text: 'A common assumption is that selling a course requires a large following. The platform data points the other way.',
+        },
+        {
+          kind: 'stat',
+          value: '309',
+          label: 'paying customers is what the average six-figure earner on Kajabi has, along with 1,000 to 10,000 followers and an email list of about 4,000 people.',
+          sourceId: 'netinfluencer-kajabi',
+        },
+        {
+          kind: 'p',
+          text: 'Past clients, referrals and a modest email list can be enough. In most cases the deciding factor is **a clear, specific outcome** (“plan a week of meals that hits your protein target,” “understand what happens at each step of your case”) rather than reach.',
+        },
+      ],
+    },
+    {
+      id: 'two-models',
+      heading: 'How course income differs from hourly income',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'Most experts are paid for time. A course is paid for an explanation that has already been recorded. The two models respond very differently as demand grows.',
+        },
+        {
+          kind: 'compare',
+          title: 'The same expert, two models',
+          columns: [
+            {
+              heading: 'Teaching by the hour only',
+              lines: ['Income = hours × rate', 'Every new client needs new hours', 'Growth stops when the calendar is full'],
+              result: '25 sessions a week × $120 = $3,000, with no room for more',
+            },
+            {
+              heading: 'Hours plus a recorded course',
+              lines: ['Income = hours × rate + buyers × price', 'A new buyer needs no new hours', 'Growth depends on reach, not on time'],
+              result: 'The same $3,000 a week, plus 20 course buyers a month × $200 = $4,000',
+              highlight: true,
+            },
+          ],
+          note: 'An illustration with round numbers, not a forecast. Real results depend on the topic, the price and how many people the course reaches.',
+        },
+        {
+          kind: 'p',
+          text: 'Most experts who add a course keep their hourly work. The course takes over the explanations that are the same every time, and the live hours go to the work that genuinely needs a person.',
         },
       ],
     },
     {
       id: 'what-good-courses-share',
-      heading: 'What the best expert-made courses have in common',
+      heading: 'What the courses people finish have in common',
       blocks: [
-        {
-          kind: 'p',
-          text: 'Expert-made courses vary as much as the experts do, but the ones people actually finish tend to share a few traits.',
-        },
         {
           kind: 'list',
           items: [
             '**One clear outcome.** The learner can say what they will be able to do after the last lesson.',
-            '**Short lessons.** Five to fifteen minutes is easier to watch, easier to finish and easier to update later.',
-            '**The teacher is present.** You see and hear a person, not only a slide deck with a voice over it.',
-            '**It is made with care.** It looks and sounds like it is worth the learner’s time.',
+            '**Short lessons.** Five to fifteen minutes is easier to watch, easier to finish and easier to update.',
+            '**The teacher is present.** Learners see and hear a person, not only slides with a voice over them.',
+            '**Production that matches the price.** It looks and sounds worth the learner’s time.',
           ],
         },
         {
           kind: 'p',
-          text: 'That last trait is easy to underestimate. When someone is deciding whether to trust a teacher they have never met, how a lesson looks and sounds becomes part of the lesson.',
+          text: 'The last point is easy to underestimate. When someone is deciding whether to trust a teacher they have never met, how a lesson looks and sounds becomes part of the lesson.',
         },
         {
           kind: 'stat',
@@ -135,16 +170,16 @@ export const courseIncomeArticle: Article = {
       blocks: [
         {
           kind: 'p',
-          text: 'The printed book had a few hundred years to become ordinary. The course made by an independent expert has had about a decade. Most of what people know how to teach still lives only in their heads, their sessions and their inbox.',
+          text: 'Distance learning is not new; mail-order shorthand lessons date back to the 1840s. What is new is the independent expert publishing a course without a university or publisher behind them, and that has had roughly a decade to develop. The printed book had centuries.',
         },
         {
           kind: 'p',
-          text: 'That is what makes this moment interesting. The habits are already here: people are used to learning on their own schedule, from a screen, from someone they have never met. The supply has not caught up. In most fields, and in most cities, the definitive course on a practical skill has not been made yet.',
+          text: 'The demand side is already in place: people are used to learning on their own schedule, from a screen, from someone they have never met. The supply side has not caught up. Most of what experts know how to teach still lives in their heads, their sessions and their inbox, and in most fields and most cities the definitive course on a practical skill has not been made yet.',
         },
         {
           kind: 'callout',
-          title: 'A question worth sitting with',
-          text: 'If you could teach one thing to someone you will never meet, what would it be? For many experts, that answer is where a first course starts.',
+          title: 'A simple exercise',
+          text: 'Write down the three questions clients ask most in their first month. For many experts, the answers to those three questions already form the outline of a first course.',
         },
       ],
     },
@@ -170,6 +205,20 @@ export const courseIncomeArticle: Article = {
       publisher: 'Arizton Advisory & Intelligence',
       url: 'https://www.arizton.com/market-reports/e-learning-market-size-2025',
       year: 2026,
+    },
+    {
+      id: 'fbi-books',
+      title: 'Books Market Size, Share, Trends and Growth Report',
+      publisher: 'Fortune Business Insights',
+      url: 'https://www.fortunebusinessinsights.com/books-market-112540',
+      year: 2026,
+    },
+    {
+      id: 'netinfluencer-kajabi',
+      title: 'Kajabi Platform Reports $10B in Creator Revenue as Business Models Shift',
+      publisher: 'Net Influencer',
+      url: 'https://www.netinfluencer.com/kajabi-platform-reports-10b-in-creator-revenue-as-business-models-shift/',
+      year: 2025,
     },
     {
       id: 'wyzowl-2026',

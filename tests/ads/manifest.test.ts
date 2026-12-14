@@ -13,8 +13,8 @@ describe('ad render guard', () => {
 
 describe('ad manifest', () => {
   it('builds tagged destination urls', () => {
-    expect(adUrl('course-income', 'c-fitness')).toBe(
-      'https://voxastudios.com/read/course-income?utm_source=meta&utm_medium=paid_social&utm_campaign=course-income&utm_content=c-fitness'
+    expect(adUrl('course-income', 'c-legal')).toBe(
+      'https://voxastudios.com/read/course-income?utm_source=meta&utm_medium=paid_social&utm_campaign=course-income&utm_content=c-legal'
     )
   })
 

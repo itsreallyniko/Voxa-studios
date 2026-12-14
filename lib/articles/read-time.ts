@@ -2,7 +2,7 @@ import type { Article, Block } from '@/lib/content/articles'
 
 const WORDS_PER_MINUTE = 230
 
-function blockText(b: Block): string {
+export function blockText(b: Block): string {
   switch (b.kind) {
     case 'p':
     case 'quote':
@@ -13,6 +13,10 @@ function blockText(b: Block): string {
       return `${b.value} ${b.label}`
     case 'callout':
       return `${b.title} ${b.text}`
+    case 'bars':
+      return [b.title, ...b.rows.map((r) => `${r.label} ${r.display}`), b.note].join(' ')
+    case 'compare':
+      return [b.title, ...b.columns.flatMap((c) => [c.heading, ...c.lines, c.result]), b.note].join(' ')
   }
 }
 
