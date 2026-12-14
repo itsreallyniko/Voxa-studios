@@ -9,7 +9,8 @@
     "lint": "next lint",
     "check:onsite": "node scripts/check-onsite-copy.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "ads:export": "node scripts/export-ads.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
@@ -33,6 +34,7 @@
     "eslint": "^8",
     "eslint-config-next": "^14.2.35",
     "jsdom": "^29.1.1",
+    "playwright": "^1.66.0",
     "postcss": "^8.4.49",
     "server-only": "^0.0.1",
     "tailwindcss": "^3.4.15",

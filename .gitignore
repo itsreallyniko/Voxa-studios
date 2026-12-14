@@ -32,3 +32,6 @@ next-env.d.ts.bak
 
 # brainstorm mockups
 .superpowers/
+
+# exported ad creatives
+ads-out/
