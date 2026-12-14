@@ -12,8 +12,8 @@ export const courseIncomeArticle: Article = {
   headline: 'What’s really going on with online courses',
   dek: 'Online learning is now more than twice the size of the global book market, and growing faster. What the numbers say about who is making courses, how they earn, and why it is still early.',
   heroImage: {
-    src: '/horizon/Gallery Images Creator/Horizon_Creator_Vertical.jpg',
-    alt: 'A presenter set with a camera, lights and a teleprompter',
+    src: '/horizon/Gallery Images Desk/Horizon_Desk_Horizontal.jpg',
+    alt: 'A bright studio desk set ready for recording course lessons',
   },
   hook: [
     'The average course creator earning six figures on Kajabi, one of the larger course platforms, has **309 paying customers.** Not 309,000. That one number says a lot about a quiet shift in how experts share what they know.',
