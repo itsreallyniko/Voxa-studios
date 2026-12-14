@@ -1,6 +1,6 @@
 import type { Ad } from './types'
 
-const META = '5 min read · Voxa Journal'
+const META = '6 min read · Voxa Journal'
 const MORE = 'Read the full story →'
 const HEADLINE = 'Turn what you teach into a course'
 
@@ -21,7 +21,7 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'A generation ago, experts wrote a book. Now more of them record a course. A short read on what changed, and why it is still early.',
     headline: HEADLINE,
-    description: '5 min read',
+    description: '6 min read',
   },
   {
     id: 'b-business',
@@ -35,7 +35,7 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'If you answer the same questions on every call, you are already teaching a course, one call at a time. A short read on how experts are recording theirs.',
     headline: HEADLINE,
-    description: '5 min read',
+    description: '6 min read',
   },
 
   // ── C · list post ──────────────────────────────────────────────────
@@ -54,7 +54,7 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'Sound familiar? The course is becoming what the book used to be for experts. A short read on what changed, and why it is still early.',
     headline: HEADLINE,
-    description: '5 min read',
+    description: '6 min read',
   },
   {
     id: 'c-legal',
@@ -71,7 +71,7 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'Clients ask the same questions before every consult. A short read on how attorneys and other experts are recording what they explain every week.',
     headline: 'Turn your expertise into a course',
-    description: '5 min read',
+    description: '6 min read',
   },
   {
     id: 'c-realestate',
@@ -88,7 +88,7 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'If you train agents, you’ve already built the curriculum. A short read on how trainers are turning it into a course instead of another Zoom call.',
     headline: 'Turn your training into a course',
-    description: '5 min read',
+    description: '6 min read',
   },
 
   // ── D · editorial card ─────────────────────────────────────────────
@@ -103,7 +103,7 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'A generation ago, an expert with something to teach wrote a book. Today, more of them record a course. Here is what changed.',
     headline: HEADLINE,
-    description: '5 min read',
+    description: '6 min read',
   },
   {
     id: 'd-legal',
@@ -116,7 +116,7 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'Part book, part class, part conversation. A short read on why attorneys are recording the explanations they give every client.',
     headline: 'Turn your expertise into a course',
-    description: '5 min read',
+    description: '6 min read',
   },
   {
     id: 'd-realestate',
@@ -129,6 +129,6 @@ export const courseIncomeAds: Ad[] = [
     primaryText:
       'Same onboarding, every quarter? A short read on why trainers are recording it once.',
     headline: 'Turn your training into a course',
-    description: '5 min read',
+    description: '6 min read',
   },
 ]

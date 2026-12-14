@@ -16,14 +16,15 @@ export const courseIncomeArticle: Article = {
     alt: 'A presenter set with a camera, lights and a teleprompter',
   },
   hook: [
-    'For most of the last century, an expert who wanted to teach beyond the room wrote a book. That is still true, but a second format has grown up beside it: **the self-paced video course,** made not only by universities but by trainers, attorneys, coaches and consultants.',
-    'This explainer looks at how large that shift has become, who is behind it, how the economics compare with teaching by the hour, and why most of it has not happened yet.',
+    'The average course creator earning six figures on Kajabi, one of the larger course platforms, has **309 paying customers.** Not 309,000. That one number says a lot about a quiet shift in how experts share what they know.',
+    'For most of the last century, an expert who wanted to teach beyond the room wrote a book. A second format now sits beside it: **the self-paced video course,** made not only by universities but by trainers, attorneys, coaches and consultants.',
+    'If a course has been on your someday list for a while, this explainer looks at what the numbers say: how big the shift is, who is behind it, how the economics compare with teaching by the hour, and why most of it has not happened yet.',
   ],
   promise: [
     'How online learning compares with books, by the numbers',
     'Who is making courses now, and how big their audiences are',
     'How course income differs from hourly income',
-    'Why the market is still early',
+    'What making a course involves, and why it is still early',
   ],
   sections: [
     {
@@ -93,7 +94,7 @@ export const courseIncomeArticle: Article = {
       blocks: [
         {
           kind: 'p',
-          text: 'A common assumption is that selling a course requires a large following. The platform data points the other way.',
+          text: 'A common assumption is that selling a course requires a large following. The platform data behind that 309 figure points the other way.',
         },
         {
           kind: 'stat',
@@ -122,12 +123,12 @@ export const courseIncomeArticle: Article = {
             {
               heading: 'Teaching by the hour only',
               lines: ['Income = hours × rate', 'Every new client needs new hours', 'Growth stops when the calendar is full'],
-              result: '25 sessions a week × $120 = $3,000, with no room for more',
+              result: '25 sessions a week × $120 ≈ $12,000 a month, with no room for more',
             },
             {
               heading: 'Hours plus a recorded course',
               lines: ['Income = hours × rate + buyers × price', 'A new buyer needs no new hours', 'Growth depends on reach, not on time'],
-              result: 'The same $3,000 a week, plus 20 course buyers a month × $200 = $4,000',
+              result: 'The same $12,000 a month, plus 20 course buyers × $200 = $4,000 a month',
               highlight: true,
             },
           ],
@@ -161,6 +162,28 @@ export const courseIncomeArticle: Article = {
           value: '89%',
           label: 'of consumers say video quality affects how much they trust a brand.',
           sourceId: 'wyzowl-2026',
+        },
+      ],
+    },
+    {
+      id: 'what-it-involves',
+      heading: 'What making a course actually involves',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'From the outside, a course looks like a set of videos. In practice it is three separate jobs, and most of the time goes into the last two.',
+        },
+        {
+          kind: 'list',
+          items: [
+            '**Planning.** Choosing one outcome, outlining the lessons and writing a short script or bullet points for each. For a first course of 5 to 10 lessons, this is often a week or two of evenings.',
+            '**Recording.** Lighting, sound, framing and retakes. Recorded alone at home, each lesson tends to become its own setup; recorded in planned blocks, several lessons can be filmed in one sitting.',
+            '**Editing.** Cutting mistakes, cleaning up audio, adding slides or screen recordings and exporting each lesson. Editing commonly takes longer than the recording itself.',
+          ],
+        },
+        {
+          kind: 'p',
+          text: 'This is also where many courses stall. Planning feels productive; recording and editing feel like a production project, so they get postponed. The experts who finish usually treat recording as a short, scheduled block rather than an open-ended task.',
         },
       ],
     },

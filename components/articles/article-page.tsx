@@ -29,7 +29,7 @@ export function ArticlePageView({ article }: { article: Article }) {
           <p className="text-sm text-ivory/50">{readMinutes(article)} min read · Voxa Journal</p>
         </header>
 
-        <div className="relative mx-auto mb-10 h-[clamp(260px,48vw,460px)] max-w-container-max">
+        <div className="relative mx-auto mb-8 h-[clamp(180px,40vw,460px)] sm:mb-10 max-w-container-max">
           <Image
             src={article.heroImage.src}
             alt={article.heroImage.alt}
