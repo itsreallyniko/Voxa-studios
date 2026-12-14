@@ -40,7 +40,7 @@ describe('article page', () => {
       expect(screen.getByRole('heading', { level: 2, name: s.heading })).toBeTruthy()
     }
     for (const src of article.sources) {
-      expect(screen.getByRole('link', { name: new RegExp(src.title) }).getAttribute('href')).toBe(src.url)
+      expect(screen.getByRole('link', { name: src.title }).getAttribute('href')).toBe(src.url)
     }
     expect(document.getElementById('build')).toBeTruthy()
     expect(screen.getAllByText('Your estimate').length).toBeGreaterThan(0)
