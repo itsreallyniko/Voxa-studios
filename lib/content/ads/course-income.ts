@@ -1,7 +1,7 @@
 import type { Ad } from './types'
 
 const META = '5 min read · Voxa Journal'
-const MORE = 'Read the full breakdown →'
+const MORE = 'Read the full story →'
 const HEADLINE = 'Turn what you teach into a course'
 
 // First batch for the course article: B × 3, C × 4, D × 4. Copy follows the
@@ -19,7 +19,7 @@ export const courseIncomeAds: Ad[] = [
     caption: 'The course you keep moving to',
     captionAccent: 'next year.',
     primaryText:
-      'Your calendar caps your income. What you know doesn’t. A practical guide to turning what you already teach into a course, and the step that stalls most people.',
+      'A generation ago, experts wrote a book. Now more of them record a course. A short read on what changed, and why it is still early.',
     headline: HEADLINE,
     description: '5 min read',
   },
@@ -38,7 +38,7 @@ export const courseIncomeAds: Ad[] = [
     caption: 'Your program is written.',
     captionAccent: 'The filming isn’t.',
     primaryText:
-      'You built the program. It just lives in your head and a PDF. Here’s how coaches are turning their method into a course clients can follow without them.',
+      'Your program lives in your head and a PDF. More coaches are turning theirs into lessons clients follow on their own time. A short read on the shift.',
     headline: 'Your program, as a course',
     description: '5 min read',
   },
@@ -52,7 +52,7 @@ export const courseIncomeAds: Ad[] = [
     caption: 'You already teach this,',
     captionAccent: 'one call at a time.',
     primaryText:
-      'If you answer the same questions on every call, you already have a course outline. Here’s how to package it, price it and launch it to the people who already ask.',
+      'If you answer the same questions on every call, you are already teaching a course, one call at a time. A short read on how experts are recording theirs.',
     headline: HEADLINE,
     description: '5 min read',
   },
@@ -71,7 +71,7 @@ export const courseIncomeAds: Ad[] = [
     ],
     more: MORE,
     primaryText:
-      'Sound familiar? Here’s why courses work as a second income stream for coaches, and how to pick, outline and price your first one.',
+      'Sound familiar? The course is becoming what the book used to be for experts. A short read on what changed, and why it is still early.',
     headline: HEADLINE,
     description: '5 min read',
   },
@@ -88,7 +88,7 @@ export const courseIncomeAds: Ad[] = [
     ],
     more: MORE,
     primaryText:
-      'Your schedule fills up. Your method doesn’t have to wait for it. A practical guide to turning your training into a course people can follow on their own time.',
+      'Your schedule fills up. Your method doesn’t have to. A short read on why trainers are recording what they teach.',
     headline: 'Your method, as a course',
     description: '5 min read',
   },
@@ -105,7 +105,7 @@ export const courseIncomeAds: Ad[] = [
     ],
     more: MORE,
     primaryText:
-      'You teach the same foundations again and again. A short course can carry that part, so your live time goes where it matters most.',
+      'You teach the same foundations again and again. More practitioners are recording that part, so live time goes where it matters most. A short read.',
     headline: 'Turn your workshop into a course',
     description: '5 min read',
   },
@@ -122,7 +122,7 @@ export const courseIncomeAds: Ad[] = [
     ],
     more: MORE,
     primaryText:
-      'If you train agents, you’ve already built the curriculum. Here’s how trainers are turning it into a course that onboards people without another Zoom call.',
+      'If you train agents, you’ve already built the curriculum. A short read on how trainers are turning it into a course instead of another Zoom call.',
     headline: 'Turn your training into a course',
     description: '5 min read',
   },
@@ -132,12 +132,12 @@ export const courseIncomeAds: Ad[] = [
     id: 'd-general',
     style: 'D',
     niche: 'general',
-    kicker: 'Tampa · Business',
-    title: 'How local coaches are turning what they already teach into a second income stream',
+    kicker: 'Tampa · Ideas',
+    title: 'The course is the new book: how experts are sharing what they know',
     meta: META,
     photo: '/horizon/Gallery Images Creator/Horizon_Creator_Vertical-1.jpg',
     primaryText:
-      'Your calendar has a ceiling. What you know doesn’t. Read how coaches are packaging their expertise into a course, and the step that stalls most of them.',
+      'A generation ago, an expert with something to teach wrote a book. Today, more of them record a course. Here is what changed.',
     headline: HEADLINE,
     description: '5 min read',
   },
@@ -150,7 +150,7 @@ export const courseIncomeAds: Ad[] = [
     meta: META,
     photo: '/executive/Gallery Images Creator/Preview_Creator3.JPG',
     primaryText:
-      'One recording, sold many times. A practical guide for trainers and coaches who want their method to reach people beyond their schedule.',
+      'From shorthand lessons by mail to programs on your phone. A short read on why trainers are recording what they teach.',
     headline: 'Your method, as a course',
     description: '5 min read',
   },
@@ -163,7 +163,7 @@ export const courseIncomeAds: Ad[] = [
     meta: META,
     photo: '/horizon/Gallery Images Desk/Horizon_Desk_Horizontal.jpg',
     primaryText:
-      'Your waitlist says people want what you teach. A course lets them start now. Here’s how to pick, outline and launch your first one.',
+      'Part book, part class, part conversation. A short read on how wellness practitioners are reaching people between sessions.',
     headline: 'Turn your workshop into a course',
     description: '5 min read',
   },
@@ -176,7 +176,7 @@ export const courseIncomeAds: Ad[] = [
     meta: META,
     photo: '/executive/Gallery Images Desk/Preview_Desk.JPG',
     primaryText:
-      'Same onboarding, every quarter? Record it once. A practical guide to turning your agent training into a course.',
+      'Same onboarding, every quarter? A short read on why trainers are recording it once.',
     headline: 'Turn your training into a course',
     description: '5 min read',
   },
