@@ -20,7 +20,7 @@ export function ArticlePageView({ article }: { article: Article }) {
   return (
     <main className="bg-obsidian">
       <div ref={bodyRef}>
-        <header className={`${COLUMN} pt-36 pb-8 md:pt-40`}>
+        <header className={`${COLUMN} pt-12 pb-8 md:pt-20`}>
           <span className="text-label-caps text-heritage-gold">{article.kicker}</span>
           <h1 style={SERIF} className="mt-4 mb-5 text-[2.5rem] leading-[1.05] text-ivory text-balance md:text-[3.4rem]">
             {article.headline}

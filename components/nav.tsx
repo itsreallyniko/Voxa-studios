@@ -8,13 +8,17 @@ import { VoxaLogo } from '@/components/voxa-logo'
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
-  const onOnsite = usePathname()?.startsWith('/onsite') ?? false
+  const pathname = usePathname()
+  const onOnsite = pathname?.startsWith('/onsite') ?? false
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Articles are value-first: no booking bar following the reader.
+  if (pathname?.startsWith('/read/')) return null
 
   return (
     <nav
