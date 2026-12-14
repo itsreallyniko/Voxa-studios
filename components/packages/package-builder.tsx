@@ -279,10 +279,10 @@ export function PackageBuilder({ page, onContinue }: Props) {
 
         {/* Desktop output panel */}
         <aside
-          aria-label="Your custom package"
+          aria-label="Your estimate"
           className="hidden lg:sticky lg:top-24 lg:block liquid-glass space-y-5 border border-white/10 p-6"
         >
-          <h3 className="text-label-caps text-heritage-gold">Your custom package</h3>
+          <h3 className="text-label-caps text-heritage-gold">Your estimate</h3>
           <p className="font-serif text-3xl text-ivory" aria-live="polite">
             {formatRange(quote)}
           </p>
@@ -301,7 +301,7 @@ export function PackageBuilder({ page, onContinue }: Props) {
             className="flex w-full items-center justify-between gap-3 text-left"
           >
             <span>
-              <span className="block text-label-caps text-heritage-gold">Your custom package</span>
+              <span className="block text-label-caps text-heritage-gold">Your estimate</span>
               <span className="block text-xl text-ivory">{formatRange(quote)}</span>
             </span>
             <span className="text-sm text-ivory/60">{barOpen ? 'Hide' : 'Details'}</span>

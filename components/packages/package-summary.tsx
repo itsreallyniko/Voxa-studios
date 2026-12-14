@@ -11,6 +11,7 @@ export function formatMoney(n: number): string {
 }
 
 export function formatRange(quote: Pick<PackageQuote, 'rangeLow' | 'rangeHigh'>): string {
+  if (quote.rangeLow === quote.rangeHigh) return formatMoney(quote.rangeLow)
   return `${formatMoney(quote.rangeLow)}–${formatMoney(quote.rangeHigh)}`
 }
 

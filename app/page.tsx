@@ -18,7 +18,19 @@ export default function Home() {
       <WhatYouGet />
       <ReviewQuotes limit={4} />
       <BookSection />
-      <FAQ />
+      <FAQ
+        aside={
+          <p className="mt-8 text-center text-body-md text-ivory/60">
+            Filming at your office or an event? We bring the crew to you.{' '}
+            <a
+              href="/onsite"
+              className="text-heritage-gold underline decoration-heritage-gold/40 underline-offset-4 hover:decoration-heritage-gold"
+            >
+              See On-Site &rarr;
+            </a>
+          </p>
+        }
+      />
       <ComeVisitUs />
       <FinalCTA />
       <Footer />

@@ -7,7 +7,7 @@ export type PackagePage = {
   description: string
   eyebrow: string
   headline: string
-  story: { anonymous: string[]; named?: string[]; useNamed: boolean }
+  intro: string
   whatYouGet: { heading: string; body: string }[]
   videoNoun: { one: string; many: string }
   defaults: PackageConfig

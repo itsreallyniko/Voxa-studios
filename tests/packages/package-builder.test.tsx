@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { TourModalProvider } from '@/lib/tour-modal-context'
 import { PackageBuilder } from '@/components/packages/package-builder'
-import { summarizePackage } from '@/components/packages/package-summary'
+import { formatRange, summarizePackage } from '@/components/packages/package-summary'
 import { PACKAGE_PAGES, SEND_FILES_NOTE } from '@/lib/content/packages'
 import { quotePackage, type PackageConfig } from '@/lib/packages/pricing'
 
@@ -18,11 +18,7 @@ function setup(page = course, onContinue = vi.fn()) {
   return { onContinue, ...utils }
 }
 
-const money = (n: number) => `$${n.toLocaleString('en-US')}`
-const range = (c: PackageConfig) => {
-  const q = quotePackage(c)
-  return `${money(q.rangeLow)}–${money(q.rangeHigh)}`
-}
+const range = (c: PackageConfig) => formatRange(quotePackage(c))
 const events = (name: string) =>
   ((window as any).dataLayer as any[]).filter((e) => e.event === name)
 
@@ -37,8 +33,8 @@ beforeEach(() => {
 describe('PackageBuilder', () => {
   it('shows the course default range', () => {
     setup()
-    expect(screen.getAllByText('$2,500–$2,750').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Your custom package').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('$700–$750').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Your estimate').length).toBeGreaterThan(0)
   })
 
   it('updates the range when the level changes', () => {
@@ -135,7 +131,8 @@ describe('builder layout and copy', () => {
 
   it('edit level one-liners name what each level adds', () => {
     setup()
-    expect(screen.getByText(/cuts, color, audio, slides or screen recording placed in/i)).toBeTruthy()
+    expect(screen.getByText(/cuts, pacing, slides or screen recording placed in/i)).toBeTruthy()
+    expect(screen.getByText(/color and audio are included on every package/i)).toBeTruthy()
     expect(screen.getByText(/titles, lower thirds, text callouts, captions, intro\/outro/i)).toBeTruthy()
     expect(screen.getByText(/animated graphics, b-roll, zooms, music and sound design/i)).toBeTruthy()
   })
@@ -155,5 +152,12 @@ describe('summarizePackage', () => {
     expect(summarizePackage(course, config, quotePackage(config))).toBe(
       'Course · 12 lessons · 10–30 min · Edit + on-screen text · record ~6.5 hrs · 20 clips · ~$4,700–$5,150'
     )
+  })
+})
+
+describe('formatRange', () => {
+  it('shows one price when the range collapses', () => {
+    expect(formatRange({ rangeLow: 400, rangeHigh: 400 })).toBe('$400')
+    expect(formatRange({ rangeLow: 700, rangeHigh: 750 })).toBe('$700–$750')
   })
 })

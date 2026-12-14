@@ -1,6 +1,6 @@
 import { getTotal } from '@/lib/pricing'
 
-export type PackageType = 'course' | 'vsl' | 'demo'
+export type PackageType = 'course' | 'vsl' | 'demo' | 'youtube'
 export type LengthTier = 'short' | 'medium' | 'long'
 export type EditLevel = 'clean' | 'text' | 'motion'
 
@@ -55,6 +55,7 @@ export const VIDEO_LIMITS: Record<PackageType, { min: 1; max: number }> = {
   course: { min: 1, max: 40 },
   vsl: { min: 1, max: 5 },
   demo: { min: 1, max: 10 },
+  youtube: { min: 1, max: 20 },
 }
 export const MAX_CLIPS = 200
 export const MAX_RECORD_MINUTES = 3000
@@ -111,7 +112,7 @@ export function quotePackage(config: PackageConfig): PackageQuote {
   }
 }
 
-const TYPES: PackageType[] = ['course', 'vsl', 'demo']
+const TYPES: PackageType[] = ['course', 'vsl', 'demo', 'youtube']
 const LENGTHS: LengthTier[] = ['short', 'medium', 'long']
 const LEVELS: EditLevel[] = ['clean', 'text', 'motion']
 

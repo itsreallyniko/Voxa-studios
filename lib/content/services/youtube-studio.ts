@@ -65,6 +65,7 @@ export const youtubeStudio: ServicePage = {
   ],
   delivery:
     'Sessions include same-day delivery of broadcast-quality multi-cam files, with each camera angle as its own file, color-corrected and audio-synced, ready for your editor.',
+  packageLink: { href: '/packages/youtube', label: 'Get a price estimate' },
   related: { href: '/studios/podcast-studio-tampa', label: 'Filming with a guest? See the podcast studio' },
   reviewTag: 'youtube',
   faqs: [

@@ -7,7 +7,7 @@ const RESEND_ENDPOINT = 'https://api.resend.com/emails'
 const DEFAULT_TO = 'voxastudiosfl@gmail.com'
 const DEFAULT_FROM = 'Voxa Package Leads <onboarding@resend.dev>'
 
-const TYPE_LABEL = { course: 'Course', vsl: 'VSL', demo: 'Demo' } as const
+const TYPE_LABEL = { course: 'Course', vsl: 'VSL', demo: 'Demo', youtube: 'YouTube' } as const
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`
 
