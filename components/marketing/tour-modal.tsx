@@ -131,7 +131,9 @@ export function TourModal() {
     setStatus('idle')
     setErrorMsg(null)
     setBookingResult(null)
-    track('Lead', { content_name: 'Tour Form' })
+    // Package/article tours: Meta Lead fires only on a booked call (lib/tracking/packages.ts).
+    if (options?.source !== 'package') track('Lead', { content_name: 'Tour Form' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen])
 
   useEffect(() => {
@@ -219,7 +221,7 @@ export function TourModal() {
       setStatus('idle')
       track('Schedule', { content_name: 'Studio Tour' })
       if (options?.source === 'package') {
-        trackPackageTourBooked(options.pageType, result.uid)
+        trackPackageTourBooked(options.pageType, result.uid, options.article)
         return
       }
       const emailHash = await sha256Hex(email.trim())

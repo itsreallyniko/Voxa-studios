@@ -15,17 +15,17 @@ import { scrollToBuild } from './step-heading'
 
 type Pending = { config: PackageConfig; quote: PackageQuote }
 
-function BuildSection({ page }: { page: PackagePage }) {
+export function BuildSection({ page, article }: { page: PackagePage; article?: string }) {
   const [pending, setPending] = useState<Pending | null>(null)
 
   // Conditional swap: checkout unmounts on back, so the builder restarts from
   // the page defaults.
   return pending ? (
     <div className="max-w-3xl">
-      <PackageCheckout page={page} {...pending} onBack={() => setPending(null)} />
+      <PackageCheckout page={page} article={article} {...pending} onBack={() => setPending(null)} />
     </div>
   ) : (
-    <PackageBuilder page={page} onContinue={setPending} />
+    <PackageBuilder page={page} article={article} barOnlyInView={!!article} onContinue={setPending} />
   )
 }
 

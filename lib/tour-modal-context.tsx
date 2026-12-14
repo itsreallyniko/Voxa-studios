@@ -8,6 +8,8 @@ export type TourOpenOptions = {
   source: 'package'
   pageType: PackageType
   packageSummary: string
+  /** Set when the tour is opened from a /read/<slug> article. */
+  article?: string
 }
 
 type Ctx = {

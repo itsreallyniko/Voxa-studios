@@ -9,10 +9,10 @@ import { quotePackage, type PackageConfig } from '@/lib/packages/pricing'
 const course = PACKAGE_PAGES.course
 const vsl = PACKAGE_PAGES.vsl
 
-function setup(page = course, onContinue = vi.fn()) {
+function setup(page = course, onContinue = vi.fn(), article?: string) {
   const utils = render(
     <TourModalProvider>
-      <PackageBuilder page={page} onContinue={onContinue} />
+      <PackageBuilder page={page} onContinue={onContinue} article={article} />
     </TourModalProvider>
   )
   return { onContinue, ...utils }
@@ -84,6 +84,14 @@ describe('PackageBuilder', () => {
     fireEvent.click(screen.getByRole('button', { name: /Increase lessons/i }))
     fireEvent.click(screen.getByRole('button', { name: /I already have footage/ }))
     expect(events('package_builder_start')).toHaveLength(1)
+  })
+
+  it('tags builder events with the article when embedded in one', () => {
+    setup(course, vi.fn(), 'course-income')
+    fireEvent.click(screen.getByRole('button', { name: /Increase lessons/i }))
+    expect(events('package_builder_start')[0]).toMatchObject({ source: 'article', article: 'course-income' })
+    fireEvent.click(screen.getAllByRole('button', { name: 'Book a free tour' })[0])
+    expect(events('package_tour_click')[0]).toMatchObject({ source: 'article', article: 'course-income' })
   })
 
   it('tour link tracks and opens the modal', async () => {
@@ -159,5 +167,35 @@ describe('formatRange', () => {
   it('shows one price when the range collapses', () => {
     expect(formatRange({ rangeLow: 400, rangeHigh: 400 })).toBe('$400')
     expect(formatRange({ rangeLow: 700, rangeHigh: 750 })).toBe('$700–$750')
+  })
+})
+
+describe('mobile bar inside an article', () => {
+  it('stays hidden until the builder scrolls into view', async () => {
+    const { act } = await import('@testing-library/react')
+    let fire: (visible: boolean) => void = () => {}
+    class IO {
+      constructor(cb: (entries: { isIntersecting: boolean }[]) => void) {
+        fire = (v) => cb([{ isIntersecting: v }])
+      }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal('IntersectionObserver', IO)
+    render(
+      <TourModalProvider>
+        <PackageBuilder page={course} onContinue={vi.fn()} article="course-income" barOnlyInView />
+      </TourModalProvider>
+    )
+    expect(screen.queryByTestId('estimate-bar')).toBeNull()
+    act(() => fire(true))
+    expect(screen.getByTestId('estimate-bar')).toBeTruthy()
+    act(() => fire(false))
+    expect(screen.queryByTestId('estimate-bar')).toBeNull()
+  })
+
+  it('package pages keep the bar visible from the start', () => {
+    setup()
+    expect(screen.getByTestId('estimate-bar')).toBeTruthy()
   })
 })

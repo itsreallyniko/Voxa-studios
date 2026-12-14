@@ -17,7 +17,7 @@ describe('crawl foundations', () => {
   it('robots allows crawling, blocks /api/, links the sitemap', () => {
     const r = robots()
     const rule = Array.isArray(r.rules) ? r.rules[0] : r.rules
-    expect(rule).toMatchObject({ userAgent: '*', allow: '/', disallow: '/api/' })
+    expect(rule).toMatchObject({ userAgent: '*', allow: '/', disallow: ['/api/', '/ad-render/'] })
     expect(r.sitemap).toBe(`${SITE_URL}/sitemap.xml`)
   })
 
