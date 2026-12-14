@@ -10,12 +10,23 @@ export type MetaEvent =
   | 'Schedule'
   | 'InitiateCheckout'
   | 'Purchase'
+  | 'ViewContent'
 
-export function track(event: MetaEvent, params?: Record<string, unknown>): void {
+export type MetaCustomEvent = 'ArticleDeepRead' | 'BuilderStart'
+
+function send(kind: 'track' | 'trackCustom', event: string, params?: Record<string, unknown>) {
   if (typeof window === 'undefined' || typeof window.fbq !== 'function') return
   if (params) {
-    window.fbq('track', event, params)
+    window.fbq(kind, event, params)
   } else {
-    window.fbq('track', event)
+    window.fbq(kind, event)
   }
+}
+
+export function track(event: MetaEvent, params?: Record<string, unknown>): void {
+  send('track', event, params)
+}
+
+export function trackCustom(event: MetaCustomEvent, params?: Record<string, unknown>): void {
+  send('trackCustom', event, params)
 }
