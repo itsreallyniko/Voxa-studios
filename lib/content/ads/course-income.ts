@@ -96,8 +96,8 @@ export const courseIncomeAds: Ad[] = [
     id: 'd-general',
     style: 'D',
     niche: 'general',
-    kicker: 'Tampa · Ideas',
-    title: 'The course is the new book: how experts are sharing what they know',
+    kicker: 'Tampa · Explainer',
+    title: 'What’s really going on with online courses',
     meta: META,
     photo: '/horizon/Gallery Images Creator/Horizon_Creator_Vertical-1.jpg',
     primaryText:

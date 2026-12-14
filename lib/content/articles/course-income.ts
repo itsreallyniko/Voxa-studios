@@ -5,11 +5,11 @@ import type { Article } from './types'
 export const courseIncomeArticle: Article = {
   slug: 'course-income',
   packageType: 'course',
-  title: 'The Course Is the New Book: What the Numbers Say About Expert-Made Courses',
+  title: 'What’s Really Going On With Online Courses',
   description:
     'Online learning is now more than twice the size of the book market. An explainer on who is making courses, how course income differs from hourly income, and why it is still early.',
   kicker: 'Tampa · Explainer',
-  headline: 'The course is the new book',
+  headline: 'What’s really going on with online courses',
   dek: 'Online learning is now more than twice the size of the global book market, and growing faster. What the numbers say about who is making courses, how they earn, and why it is still early.',
   heroImage: {
     src: '/horizon/Gallery Images Creator/Horizon_Creator_Vertical.jpg',
