@@ -46,6 +46,16 @@ describe('article page', () => {
     expect(screen.getAllByText('Your estimate').length).toBeGreaterThan(0)
   })
 
+  it('shows set photos, not the edit-level video, in the Voxa section', () => {
+    render(<ArticlePageView article={article} />)
+    const section = screen.getByRole('heading', { level: 2, name: article.voxaSection.heading }).closest('section')!
+    expect(section.querySelector('video')).toBeNull()
+    const imgs = Array.from(section.querySelectorAll('img'))
+    expect(imgs).toHaveLength(article.voxaSection.photos!.length)
+    expect(imgs.length).toBeGreaterThanOrEqual(2)
+    for (const p of article.voxaSection.photos!) expect(screen.getByAltText(p.alt)).toBeTruthy()
+  })
+
   it('links the Voxa section CTA to the estimate', () => {
     render(<ArticlePageView article={article} />)
     expect(screen.getByRole('link', { name: article.voxaSection.ctaLabel }).getAttribute('href')).toBe('#build')

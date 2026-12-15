@@ -219,6 +219,20 @@ export const courseIncomeArticle: Article = {
         text: 'Every course is different, so the scope is built around yours, from a few short lessons to a full program. If you are curious, the estimate below shows a rough range in a minute.',
       },
     ],
+    photos: [
+      {
+        src: '/executive/Gallery Images Desk/Preview_Desk.JPG',
+        alt: 'The Authority Desk Set at Voxa Studios, framed for a direct-to-camera lesson',
+        caption: 'Authority Desk Set',
+        position: 'center 55%',
+      },
+      {
+        src: '/horizon/Gallery Images Desk/Horizon_Desk_Horizontal.jpg',
+        alt: 'The Horizon Desk Set at Voxa Studios, a bright desk setup for recording lessons',
+        caption: 'Horizon Desk Set',
+        position: 'center 50%',
+      },
+    ],
     ctaLabel: 'See a rough estimate',
   },
   sources: [

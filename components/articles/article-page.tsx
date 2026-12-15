@@ -3,7 +3,6 @@
 import Image from 'next/image'
 import { FAQ } from '@/components/marketing/faq'
 import { BuildSection } from '@/components/packages/package-page'
-import { EditLevelViewer } from '@/components/packages/edit-level-viewer'
 import { readMinutes } from '@/lib/articles/read-time'
 import { ESTIMATE_INTRO, getPackagePage } from '@/lib/content/packages'
 import type { Article } from '@/lib/content/articles'
@@ -81,9 +80,27 @@ export function ArticlePageView({ article }: { article: Article }) {
                 <ArticleBlock key={i} block={b} sources={article.sources} />
               ))}
             </div>
-            <div className="mt-8">
-              <EditLevelViewer pageType={article.packageType} />
-            </div>
+            {article.voxaSection.photos && article.voxaSection.photos.length > 0 && (
+              <div className="mt-8 grid grid-cols-2 gap-3">
+                {article.voxaSection.photos.map((photo) => (
+                  <figure key={photo.src}>
+                    <div className="relative aspect-[4/3] overflow-hidden bg-white/5">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(min-width: 768px) 334px, 50vw"
+                        className="object-cover"
+                        style={{ objectPosition: photo.position ?? 'center' }}
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-xs uppercase tracking-[0.2em] text-ivory/50">
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
             <a
               href="#build"
               onClick={() => trackArticleCtaClick(article.slug)}
