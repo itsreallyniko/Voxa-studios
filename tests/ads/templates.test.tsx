@@ -27,3 +27,25 @@ describe.each(['B', 'C', 'D'] as const)('style %s template', (style) => {
     expect(text.replace(/\s+/g, ' ')).toContain(expected.replace(/\s+/g, ' '))
   })
 })
+
+describe('B note options', () => {
+  const base = ads.find((a) => a.style === 'B')!
+  if (base.style !== 'B') throw new Error('no B ad')
+
+  it('draws tally marks for a repeated question', () => {
+    const ad = { ...base, noteLines: [{ text: 'how do I price this?', tally: 7 }] }
+    const { container } = render(<AdView ad={ad} size="feed" />)
+    expect(container.querySelectorAll('[data-tally-mark]')).toHaveLength(7)
+  })
+
+  it('can set the header in bold sans or serif', () => {
+    for (const [font, check] of [
+      ['bold', (s: CSSStyleDeclaration) => expect(s.fontWeight).toBe('700')],
+      ['serif', (s: CSSStyleDeclaration) => expect(s.fontFamily).toContain('instrument-serif')],
+    ] as const) {
+      const { container, unmount } = render(<AdView ad={{ ...base, captionFont: font }} size="feed" />)
+      check((container.querySelector('[data-caption]') as HTMLElement).style)
+      unmount()
+    }
+  })
+})

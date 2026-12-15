@@ -19,10 +19,13 @@ type AdBase = {
 export type NotebookAd = AdBase & {
   style: 'B'
   noteTitle: string
-  noteLines: { text: string; struck?: boolean }[]
+  /** `tally` draws pen tally marks after the line (how many times it came up). */
+  noteLines: { text: string; struck?: boolean; tally?: number }[]
   noteFinal: string
   caption: string
   captionAccent: string
+  /** Header type: DM Sans regular (default), DM Sans bold, or the editorial serif. */
+  captionFont?: 'regular' | 'bold' | 'serif'
   photo?: string
 }
 
