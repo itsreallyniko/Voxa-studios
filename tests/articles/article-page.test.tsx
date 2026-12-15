@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 
 vi.mock('next/navigation', () => ({
   notFound: vi.fn(() => {
@@ -44,6 +44,20 @@ describe('article page', () => {
     }
     expect(document.getElementById('build')).toBeTruthy()
     expect(screen.getAllByText('Your estimate').length).toBeGreaterThan(0)
+  })
+
+  it('scrolls to the estimate and to sources without changing the address (no extra Meta PageView)', () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    window.history.replaceState(null, '', '/read/course-income')
+    render(<ArticlePageView article={article} />)
+    fireEvent.click(screen.getByRole('link', { name: article.voxaSection.ctaLabel }))
+    expect(window.location.hash).toBe('')
+    expect(scroll).toHaveBeenCalledTimes(1)
+    expect((scroll.mock.instances[0] as unknown as Element).id).toBe('build')
+    fireEvent.click(screen.getAllByRole('link', { name: /^Source \d+$/ })[0])
+    expect(window.location.hash).toBe('')
+    expect(scroll).toHaveBeenCalledTimes(2)
   })
 
   it('shows set photos, not the edit-level video, in the Voxa section', () => {
