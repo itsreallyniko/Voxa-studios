@@ -44,7 +44,13 @@ export type Article = {
   /** Value sections. No Voxa mentions or offer links here. */
   sections: ArticleSection[]
   /** The single section where Voxa appears, right before the estimate. */
-  voxaSection: { heading: string; blocks: Block[]; ctaLabel: string }
+  voxaSection: {
+    heading: string
+    blocks: Block[]
+    /** Small set photos shown above the CTA. */
+    photos?: { src: string; alt: string; caption: string; position?: string }[]
+    ctaLabel: string
+  }
   sources: Source[]
   faqs?: { question: string; answer: string }[]
 }
