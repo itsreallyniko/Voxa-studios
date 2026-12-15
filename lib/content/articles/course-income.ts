@@ -16,7 +16,7 @@ export const courseIncomeArticle: Article = {
     alt: 'A bright studio desk set ready for recording course lessons',
   },
   hook: [
-    'The average course creator earning six figures on Kajabi, one of the larger course platforms, has **309 paying customers.** Not 309,000. That one number says a lot about a quiet shift in how experts share what they know.',
+    'The average course creator earning six figures on Kajabi, one of the larger course platforms, has **309 paying customers.** That one number says a lot about a quiet shift in how experts share what they know.',
     'For most of the last century, an expert who wanted to teach beyond the room wrote a book. A second format now sits beside it: **the self-paced video course,** made not only by universities but by trainers, attorneys, coaches and consultants.',
     'If a course has been on your someday list for a while, this explainer looks at what the numbers say: how big the shift is, who is behind it, how the economics compare with teaching by the hour, and why most of it has not happened yet.',
   ],
