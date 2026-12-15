@@ -98,7 +98,8 @@ export const courseIncomeAds: Ad[] = [
     kicker: 'Tampa · Explainer',
     title: 'What’s really going on with online courses',
     meta: META,
-    photo: '/horizon/Gallery Images Creator/Horizon_Creator_Vertical-1.jpg',
+    photo: '/horizon/Gallery Images Desk/Horizon_Desk_Vertical.jpg',
+    photoPosition: 'center 75%',
     primaryText:
       'A generation ago, an expert with something to teach wrote a book. Today, more of them record a course. Here is what changed.',
     headline: HEADLINE,
