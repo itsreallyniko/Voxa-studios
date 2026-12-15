@@ -2,7 +2,6 @@
 import type { AdSize, NotebookAd } from '@/lib/content/ads/types'
 import { AdFrame, EDGE, FONTS, GRAIN, INK } from './ad-frame'
 
-const LINE = 92
 /** Default backdrop: the Horizon desk, softened so the note reads as sitting on it. */
 const DESK = '/horizon/Gallery Images Desk/Horizon_Desk_Horizontal.jpg'
 
@@ -19,8 +18,41 @@ function Strike() {
   )
 }
 
+/** Pen tally marks in groups of five (four uprights and a slash), each one drawn separately. */
+function Tally({ count }: { count: number }) {
+  const groups = Array.from({ length: Math.ceil(count / 5) }, (_, g) => Math.min(5, count - g * 5))
+  return (
+    <span style={{ display: 'inline-flex', gap: 26, marginLeft: 36, verticalAlign: '-0.08em' }}>
+      {groups.map((n, g) => (
+        <svg key={g} width={n === 5 ? 82 : 18 * n} height={58} viewBox={`0 0 ${n === 5 ? 82 : 18 * n} 58`} style={{ overflow: 'visible' }}>
+          {Array.from({ length: Math.min(n, 4) }, (_, i) => (
+            <path
+              key={i}
+              data-tally-mark
+              d={`M${8 + i * 18} ${6 + (i % 2) * 3} L${6 + i * 18 + (i % 2 ? 1 : -1)} ${54 - (i % 3)}`}
+              stroke={INK.red}
+              strokeWidth={5}
+              strokeLinecap="round"
+              fill="none"
+            />
+          ))}
+          {n === 5 && <path data-tally-mark d="M-4 40 L80 14" stroke={INK.red} strokeWidth={5} strokeLinecap="round" fill="none" />}
+        </svg>
+      ))}
+    </span>
+  )
+}
+
+const CAPTION_FONT = {
+  regular: { fontFamily: FONTS.sans, fontWeight: 400 },
+  bold: { fontFamily: FONTS.sans, fontWeight: 700, letterSpacing: '-0.025em' },
+  serif: { fontFamily: FONTS.serif, fontWeight: 400, letterSpacing: '-0.01em' },
+} as const
+
 export function NotebookAdView({ ad, size }: { ad: NotebookAd; size: AdSize }) {
   const square = size === 'square'
+  // Ruled-line pitch; the handwriting sits on it.
+  const LINE = square ? 92 : 102
   const lines = [...ad.noteLines]
   return (
     <AdFrame size={size} style={{ background: INK.obsidian }}>
@@ -55,7 +87,7 @@ export function NotebookAdView({ ad, size }: { ad: NotebookAd; size: AdSize }) {
           boxSizing: 'border-box',
           fontFamily: FONTS.hand,
           color: '#23262b',
-          fontSize: square ? 70 : 78,
+          fontSize: square ? 72 : 86,
           lineHeight: `${LINE}px`,
         }}
       >
@@ -75,26 +107,29 @@ export function NotebookAdView({ ad, size }: { ad: NotebookAd; size: AdSize }) {
         />
         <div style={{ fontWeight: 700, transform: 'rotate(-0.6deg)' }}>{ad.noteTitle}</div>
         {lines.map((l, i) => (
-          <div key={l.text} style={{ transform: `rotate(${i % 2 ? 0.5 : -0.4}deg)`, opacity: l.struck ? 0.62 : 1 }}>
+          <div key={l.text} style={{ whiteSpace: 'nowrap', transform: `rotate(${i % 2 ? 0.5 : -0.4}deg)`, opacity: l.struck ? 0.62 : 1 }}>
             <span style={{ position: 'relative', display: 'inline-block' }}>
               {l.text}
               {l.struck && <Strike />}
             </span>
+            {l.tally ? <Tally count={l.tally} /> : null}
           </div>
         ))}
         <div style={{ color: INK.red, fontWeight: 700, transform: 'rotate(-1.2deg)' }}>{ad.noteFinal}</div>
       </div>
 
       <div
+        data-caption
         style={{
           position: 'absolute',
           left: EDGE,
           right: EDGE,
           bottom: square ? 90 : 110,
           color: INK.ivory,
-          fontSize: square ? 64 : 74,
-          lineHeight: 1.06,
+          fontSize: (square ? 64 : 74) * (ad.captionFont === 'serif' ? 1.3 : 1),
+          lineHeight: ad.captionFont === 'serif' ? 1 : 1.06,
           letterSpacing: '-0.015em',
+          ...CAPTION_FONT[ad.captionFont ?? 'regular'],
           textWrap: 'balance',
           zIndex: 2,
         }}
