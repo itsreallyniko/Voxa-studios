@@ -23,16 +23,13 @@ fbq('track', 'PageView');
 var q=window.__fbqPending||[];window.__fbqPending=[];
 for(var i=0;i<q.length;i++)fbq.apply(null,q[i]);`}
       </Script>
-      <noscript>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          height="1"
-          width="1"
-          style={{ display: 'none' }}
-          alt=""
-          src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`}
-        />
-      </noscript>
+      {/* Raw HTML on purpose: a React <img> here gets a preload <link> from Next, which
+          browsers fetch even with JS on, so every page counted PageView twice. */}
+      <noscript
+        dangerouslySetInnerHTML={{
+          __html: `<img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1" />`,
+        }}
+      />
     </>
   )
 }
