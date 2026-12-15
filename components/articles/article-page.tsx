@@ -7,6 +7,7 @@ import { readMinutes } from '@/lib/articles/read-time'
 import { ESTIMATE_INTRO, getPackagePage } from '@/lib/content/packages'
 import type { Article } from '@/lib/content/articles'
 import { trackArticleCtaClick } from '@/lib/tracking/articles'
+import { scrollToId } from '@/lib/scroll-to-id'
 import { ArticleBlock, RichText, SERIF } from './article-blocks'
 import { useArticleTracking } from './use-article-tracking'
 
@@ -103,7 +104,10 @@ export function ArticlePageView({ article }: { article: Article }) {
             )}
             <a
               href="#build"
-              onClick={() => trackArticleCtaClick(article.slug)}
+              onClick={(e) => {
+                trackArticleCtaClick(article.slug)
+                scrollToId(e, 'build')
+              }}
               className="mt-8 inline-block text-lg text-heritage-gold underline decoration-heritage-gold/40 underline-offset-4 hover:decoration-heritage-gold"
             >
               {article.voxaSection.ctaLabel}

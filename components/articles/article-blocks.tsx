@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 import type { Block, Source } from '@/lib/content/articles'
+import { scrollToId } from '@/lib/scroll-to-id'
 
 export const SERIF = { fontFamily: 'var(--font-instrument-serif), Georgia, serif' }
 
@@ -25,7 +26,12 @@ function SourceRef({ id, sources }: { id: string; sources: Source[] }) {
   const n = sources.findIndex((s) => s.id === id) + 1
   return (
     <sup className="ml-0.5">
-      <a href={`#source-${id}`} className="text-heritage-gold" aria-label={`Source ${n}`}>
+      <a
+        href={`#source-${id}`}
+        onClick={(e) => scrollToId(e, `source-${id}`)}
+        className="text-heritage-gold"
+        aria-label={`Source ${n}`}
+      >
         {n}
       </a>
     </sup>
